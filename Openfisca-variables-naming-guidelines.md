@@ -1,7 +1,3 @@
-
-Openfisca variables naming guidelines
-===========================
-
 General philosophy
 ------------------
 
