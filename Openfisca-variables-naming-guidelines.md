@@ -1,5 +1,5 @@
-General philosophy
-------------------
+###General philosophy
+
 
 Openfisca variables names should, as much as possible, be understandable by an external contributor who is **curious** about the French tax and benefits systems, **without necessarly being an expert**.
 
