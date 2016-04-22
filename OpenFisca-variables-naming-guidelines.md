@@ -1,7 +1,7 @@
 General philosophy
 ------------------
 
-Openfisca variables names should, as much as possible, be understandable by an external contributor who is **curious** about the French tax and benefits systems, **without necessarly being an expert**.
+OpenFisca variables names should, as much as possible, be understandable by an external contributor who is **curious** about the French tax and benefits systems, **without necessarly being an expert**.
 
 One should be able to get a rough idea of the meaning of a variable by reading its name, or by quickly researching it on Google.
 
@@ -60,6 +60,6 @@ It happens that several variables have the same meaning, but for different entit
 
 Legacy
 ------
-Many variables on the current codebase of Openfisca France do not respect the guidelines presented here. An exhautsive and global renaming is not considered as of today.
+Many variables on the current codebase of OpenFisca France do not respect the guidelines presented here. An exhautsive and global renaming is not considered as of today.
 
 However, new variables should be compliant with these guidelines, and legacy ones should progressively and opportunistically be renamed.
