@@ -1,7 +1,7 @@
 General philosophy
 ------------------
 
-OpenFisca variables names should, as much as possible, be understandable by an external contributor who is **curious** about the French tax and benefits systems, **without necessarly being an expert**.
+OpenFisca variables names should, as much as possible, be understandable by an external contributor who is **curious** about the French tax and benefits system, **without necessarly being an expert**.
 
 One should be able to get a rough idea of the meaning of a variable by reading its name, or by quickly researching it on Google.
 
