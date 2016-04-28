@@ -6,8 +6,9 @@ Prochaines étapes du projet avec priorisation.
 
 # Tâches en cours
 
-- Merge des baremes IPP
+- Merge des barèmes IPP
 
 # Tâches à faire
 
 - Résoudre les problèmes de cache
+- Gérer les multiples feuilles d'impôts (décès, divorce et mariage dans le passé)
