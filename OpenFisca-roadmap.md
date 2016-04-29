@@ -12,3 +12,4 @@ Prochaines étapes du projet avec priorisation.
 
 - Résoudre les problèmes de cache
 - Gérer les multiples feuilles d'impôts (décès, divorce et mariage dans le passé)
+- Tester l'exécution sans erreur des notebooks 
