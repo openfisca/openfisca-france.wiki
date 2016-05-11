@@ -3,6 +3,7 @@ Prochaines étapes du projet avec priorisation.
 # Objectifs
 
 - Faciliter la saisie des formules
+- Gérer les multiples feuilles d'impôts (décès, divorce et mariage dans le passé)
 
 # Tâches en cours
 
@@ -11,5 +12,5 @@ Prochaines étapes du projet avec priorisation.
 # Tâches à faire
 
 - Résoudre les problèmes de cache
-- Gérer les multiples feuilles d'impôts (décès, divorce et mariage dans le passé)
-- Tester l'exécution sans erreur des notebooks 
+- Tester l'exécution sans erreur des notebooks
+- Mettre en cohérence les revenus des travailleurs non-salariés (mes-aides vs IR)
