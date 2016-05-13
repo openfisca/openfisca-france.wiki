@@ -8,6 +8,7 @@ Prochaines étapes du projet avec priorisation.
 # Tâches en cours
 
 - Merge des barèmes IPP
+- Suppression des vieilles constructions de code (`build_column`)
 
 # Tâches à faire
 
