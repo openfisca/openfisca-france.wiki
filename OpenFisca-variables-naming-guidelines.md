@@ -1,4 +1,4 @@
-*To be moved towards the doc*
+*To deprecate once [this PR](https://github.com/openfisca/openfisca-gitbook/pull/11) is merged*
 
 General philosophy
 ------------------
