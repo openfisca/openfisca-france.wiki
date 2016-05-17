@@ -1,3 +1,5 @@
+*To be moved towards the doc*
+
 General philosophy
 ------------------
 
