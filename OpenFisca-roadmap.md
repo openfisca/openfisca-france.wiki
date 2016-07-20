@@ -7,8 +7,9 @@ Prochaines étapes du projet avec priorisation.
 
 # Tâches en cours
 
-- Merge des barèmes IPP
-- Suppression des vieilles constructions de code (`build_column`)
+- [] Merge des barèmes IPP
+- [X] Suppression des vieilles constructions de code (`build_column`)
+- [] Refactor des parsers (cf https://github.com/openfisca/openfisca-parsers/wiki/Roadmap)
 
 # Tâches à faire
 
