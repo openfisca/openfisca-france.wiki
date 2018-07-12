@@ -6,7 +6,7 @@ Les fiches sont listées ci-dessous, avec le test YAML associé.
 
 
 | Fiche d’origine | Test associé |
-|=================|==============|
+|-----------------|--------------|
 | 2005/serveur extra 3.jpg |  |
 | 2005/serveur extra 4.jpg |  |
 | 2006/stagiaire opérateur conditionnement + abandon de poste.jpg |  |
