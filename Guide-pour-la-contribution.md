@@ -1,0 +1,51 @@
+Statut de cette page: RFC
+
+Les recommandations de ce document sont proposées pour discussion par la communauté.
+
+# Avant de contribuer
+
+OpenFisca France a pour ambition d'être une représentation exécutable des aspects calculables du droit français, notamment social, fiscal et du travail.
+
+Les manifestations les plus notables de cette intention sont:
+- une API de calcul exposée via le web
+- un référentiel des éléments du modèle (variables, paramètres, entités…), accessible par le web
+
+Le code source d'OpenFisca étant ouvert, toute personne est libre de le réutiliser en l'état et de le modifier pour l'adapter à ses besoins. Pour autant, la communauté OpenFisca n'intègre les modifications proposées comme contributions que sous certaines conditions.
+
+Les contributions sont pertinentes quant elles constituent une évolution du système socio-fiscal sous la forme de variables, formules ou paramètres; ou une amélioration technique de l'existant. Les contributions qui ajoutent un nouveau "modèle d'exploitation" sont intrinsèquement plus difficiles à relire et évaluer, donc à intégrer.
+
+Si vous vous proposer de contribuer à OpenFisca un travail qui présente l'une des caractéristiques ci-desous, nous vous invitons à prendre préalablement contact avec les mainteneurs pour guider vos contributions:
+- contribution autre que l'ajout d'une variable, d'un paramètre, d'une formule
+- modifications très substantielles (de nombreuses formules) du modèle
+
+# Avant d'ouvrir une PR
+
+Une Pull Request représente l'aboutissement d'un travail de contribution, et l'étape qui précède immédiatement l'intégration de celle-ci dans OpenFisca-France.
+
+Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogations suivantes:
+
+## Définition du besoin usager
+- de quel demande découle cette fonctionnalité ?
+- dans quel contexte cette fonctionnalité serait-elle utilisée ?
+- quelles exigences de qualité (précision du calcul, mise à jour des données) en résulte ?
+
+## Apport fonctionnel
+- quels sont les apports les plus substantiels de votre travail ?
+- quel(les) formule(s) serviront probablement de point d'entrée ?
+
+## Besoin d'expertise et d'organisation
+- avez-vous besoin pour ce travail d'un avis d'expert, fonctionnel ou technique ?
+- si oui, avez-vous pris contact au préalable avec la communauté pour un accompagnement ?
+
+## Dette technique
+- votre contribution adhère-t-elle aux standards techniques du dépôt ?
+- avez-vous limité autant que possible la duplication avec le code existant ?
+- tous les éléments de votre PR sont-ils absolument nécessaires, avez-vous effacé vos "traits de construction" ?
+
+## Impact sur la maintenance
+- votre PR ajoute-t-elle des éléments inédits dont il faut assurer la maintenance dans le temps ?
+- si oui, avez-vous documenté les procédures, la temporalité, les conditions de cette maintenance ?
+
+## Tests
+- avez-vous doté cette PR d'un ensemble de cas de test qui en documente le fonctionnement ?
+- cette couverture de test est-elle suffisante pour en assurer la non régression ?
