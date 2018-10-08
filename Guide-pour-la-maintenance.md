@@ -1,6 +1,6 @@
 Statut de cette page: RFC
 
-Les recommandations de ce document sont proposées pour discussion par la communauté.
+Les recommandations de ce document sont proposées pour discussion par la communauté. Pour apporter un commentaire, éditez cette page à la section "Commentaires" ci-dessous, intervenez sur le Slack ou ouvrez une issue sur le dépôt.
 
 # Vos objectifs en tant que mainteneur
 
