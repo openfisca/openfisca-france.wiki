@@ -1,6 +1,6 @@
 Statut de cette page: RFC
 
-Les recommandations de ce document sont proposées pour discussion par la communauté.
+Les recommandations de ce document sont proposées pour discussion par la communauté. Pour apporter un commentaire, éditez cette page à la section "Commentaires" ci-dessous, intervenez sur le Slack ou ouvrez une issue sur le dépôt.
 
 # Avant de contribuer
 
@@ -49,3 +49,5 @@ Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogation
 ## Tests
 - avez-vous doté cette PR d'un ensemble de cas de test qui en documente le fonctionnement ?
 - cette couverture de test est-elle suffisante pour en assurer la non régression ?
+
+# Commentaires
