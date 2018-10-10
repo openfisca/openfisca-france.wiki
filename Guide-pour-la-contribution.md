@@ -36,6 +36,7 @@ Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogation
 ## Besoin d'expertise et d'organisation
 - avez-vous besoin pour ce travail d'un avis d'expert, fonctionnel ou technique ?
 - si oui, avez-vous pris contact au préalable avec la communauté pour un accompagnement ?
+- avez-vous pris soin de bien vérifier que votre modification n'affecte pas la cohérence globale du modèle entre ses différentes composantes de revenus, prélèvements sociaux, cotisations sociales, impôts et prestations ? 
 
 ## Dette technique
 - votre contribution adhère-t-elle aux standards techniques du dépôt ?
