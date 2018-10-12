@@ -1,0 +1,13 @@
+Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
+
+## Ristournes Juppé (I, II et III) (1995-2003)
+
+Ces allègements de cotisations sociales (patronales) sur les bas salaires introduits par Juppé en 1995 pour remplacer les allègements famille sont absents.  Cf. les paramètres du [fichier excel](http://www.ipp.eu/wp-content/uploads/2015/04/baremes-ipp-prelevements-sociaux-social-security-contributions.xlsx), onglet ALLEG_GEN.  
+
+## Allègement Aubry (2000-2003)
+
+Ces allègements de cotisations sociales (patronales) sur les bas salaires sont absents. Ils ont été introduits par Aubry pour les entreprises appliquant la réforme de réduction du temps de travail (passage au 35h). Cf. les paramètres du [fichier excel](http://www.ipp.eu/wp-content/uploads/2015/04/baremes-ipp-prelevements-sociaux-social-security-contributions.xlsx), onglets AUBRY I et AUBRY II.  
+
+## Allègements de cotisations sociales transitoires (2003-2005)
+
+Ces allègements de cotisations sociales (patronales) sur les bas salaires sont absents. Ils ont été introduits par la réforme Fillon pour permettre une convergence des barèmes d'allègement, différant suivant que les entreprises applique la RTT ou pas. Cf. les paramètres du [fichier excel](http://www.ipp.eu/wp-content/uploads/2015/04/baremes-ipp-prelevements-sociaux-social-security-contributions.xlsx), onglet FILLON.
