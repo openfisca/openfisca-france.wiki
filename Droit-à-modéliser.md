@@ -1,5 +1,9 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
 
+## Ajout du régime des micro-bénéfices agricoles (depuis 2016 )
+
+Comme décrit dans la PR #917, le **régime du forfait agricole** qui s'appliquait aux agriculteurs dont les recettes ne dépassaient pas un certain plafond est remplacé à partir de l'imposition des revenus 2016 par le **régime du micro-bénéfice agricole**. La formule de calcul ainsi que les paramètres sont modifiés.
+
 ## Ristournes Juppé (I, II et III) (1995-2003)
 
 Ces allègements de cotisations sociales (patronales) sur les bas salaires introduits par Juppé en 1995 pour remplacer les allègements famille sont absents.  Cf. les paramètres du [fichier excel](http://www.ipp.eu/wp-content/uploads/2015/04/baremes-ipp-prelevements-sociaux-social-security-contributions.xlsx), onglet ALLEG_GEN.  
