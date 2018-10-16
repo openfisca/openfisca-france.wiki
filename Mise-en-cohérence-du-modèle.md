@@ -13,3 +13,4 @@ Ces différentes perspectives doivent cependant rester cohérentes. Idéalement,
 Incohérences à corriger:
 - entre [les revenus de remplacement et les revenus imposables](https://github.com/openfisca/openfisca-france/issues/591), voir aussi [#1150](https://github.com/openfisca/openfisca-france/pull/1150)
 - [entre les rpns déclarés par Mes Aides et les revenus non salariés fiscaux](https://github.com/openfisca/openfisca-france/issues/564)
+- concernant les [variables de patrimoine](https://github.com/openfisca/openfisca-france/issues/872)
