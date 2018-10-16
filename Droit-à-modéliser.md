@@ -1,5 +1,15 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il serait souhaitable de modéliser.
 
+## Allocation [RSO](https://github.com/openfisca/openfisca-france/issues/835)
+
+En savoir plus (issue Mes Aides associée) : https://github.com/sgmap/mes-aides-ui/issues/531 .
+
+Il s'agit d'une nouvelle ressource.
+
+"Créé par la loi d'orientation pour l'outre-mer du 13 décembre 2000, le Rso a été mis en place dans l'archipel au printemps 2002.
+
+Cette allocation concerne les résidents permanents de l'archipel ou d'un DOM, bénéficiaires depuis au moins deux ans, sans interruption, du revenu de solidarité active, âgés d’au moins 55 ans(1) et de moins de 65 ans, s’engageant à n’exercer aucune activité rémunérée pendant la période de perception du revenu de solidarité. L’allocation ne peut être cumulée avec certaines prestations (allocation aux adultes handicapés…)."
+
 ## Allocation [Garantie jeunes](https://github.com/openfisca/openfisca-france/issues/834)
 
 Il s'agit d'une ressource potentielle. En savoir plus : https://www.service-public.fr/particuliers/vosdroits/F32700
