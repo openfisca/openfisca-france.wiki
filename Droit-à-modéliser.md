@@ -1,5 +1,10 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
 
+## Mise à jour de la modélisation de la déclaration de revenus
+
+- pour la [campagne fiscale 2019](https://github.com/openfisca/openfisca-france/issues/1083)
+- pour compléter certaines [cases manquantes](https://github.com/openfisca/openfisca-france/issues/529) (1AT, F6QS)
+
 ## Rémunération des fonctionnaires
 
 Ce travail, conséquent, a déjà été entamé sans aboutir, les issues et PR pertinentes sont recensées ci-dessous.
