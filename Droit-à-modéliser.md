@@ -1,5 +1,14 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il serait souhaitable de modéliser.
 
+## [Divers dispositifs](https://github.com/openfisca/openfisca-france/issues/1023) de l'impôt sur le revenu
+
+Certains dispositifs de l'impôt sur le revenu sont manquants dans Openfisca : 
+
+- Crédit d'impôt pour investissements forestiers (depuis 2014) qui prend en partie le relais de la réduction d'impôt *"invfor"*
+- Crédit d'impôt pour investissements dans les DOM-TOM dans le cadre d'une entreprise (depuis 2015), en complément de la réduction d'impôt *"doment"*
+- Réduction d'impôt pour souscription au capital d'entreprises de presses (depuis 2016)
+- Plafonnement global des niches fiscales (depuis 2009) : les paramètres sont renseignés mais ils ne sont pas utilisés
+
 ## Allocation [RSO](https://github.com/openfisca/openfisca-france/issues/835)
 
 En savoir plus (issue Mes Aides associée) : https://github.com/sgmap/mes-aides-ui/issues/531 .
