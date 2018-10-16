@@ -1,5 +1,14 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
 
+## Rémunération des fonctionnaires
+
+Ce travail, conséquent, a déjà été entamé sans aboutir, les issues et PR pertinentes sont recensées ci-dessous.
+
+Nécessite
+- la grille des [taux de prime](https://github.com/openfisca/openfisca-france/issues/1089)
+- les [grilles d'indice en fonction des corps, grade et échelon](https://github.com/openfisca/openfisca-france/pull/729) dans un format explorable
+- les [zones d'indemnité de résidence](https://github.com/openfisca/openfisca-france/issues/487)
+
 ## Ajout du régime des micro-bénéfices agricoles (depuis 2016 )
 
 Comme décrit dans la PR #917, le **régime du forfait agricole** qui s'appliquait aux agriculteurs dont les recettes ne dépassaient pas un certain plafond est remplacé à partir de l'imposition des revenus 2016 par le **régime du micro-bénéfice agricole**. La formule de calcul ainsi que les paramètres sont modifiés.
