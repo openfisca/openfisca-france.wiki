@@ -1,5 +1,10 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
 
+## Taux accident du travail et maladie professionnelle
+
+- intégrer [la grille AT/MP](https://github.com/openfisca/openfisca-france/issues/560)
+- conserver ou non des taux "forfaitaires" par grandes catégories ?
+
 ## Mise à jour de la modélisation de la déclaration de revenus
 
 - pour la [campagne fiscale 2019](https://github.com/openfisca/openfisca-france/issues/1083)
