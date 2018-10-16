@@ -1,5 +1,11 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il serait souhaitable de modéliser.
 
+## Allocation [Garantie jeunes](https://github.com/openfisca/openfisca-france/issues/834)
+
+Il s'agit d'une ressource potentielle. En savoir plus : https://www.service-public.fr/particuliers/vosdroits/F32700
+
+"La garantie jeunes permet d'accompagner les jeunes en situation de grande précarité vers l'emploi ou la formation. C'est une modalité spécifique du parcours contractualisé d'accompagnement vers l'emploi et l'autonomie (PACEA). Pour la mettre en œuvre, un contrat est signé entre le jeune et la mission locale. Ce dispositif s'accompagne d'une aide financière."
+
 ## Taux accident du travail et maladie professionnelle
 
 - intégrer [la grille AT/MP](https://github.com/openfisca/openfisca-france/issues/560)
