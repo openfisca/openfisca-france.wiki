@@ -1,4 +1,4 @@
-Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il pourrait être souhaitable de modéliser.
+Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il serait souhaitable de modéliser.
 
 ## Taux accident du travail et maladie professionnelle
 
