@@ -11,6 +11,7 @@ Ces différentes perspectives doivent cependant rester cohérentes. Idéalement,
 
 
 Incohérences à corriger:
+- extraire les revenus annuels fictifs entrant dans rsa_base_ressources_patrimoine_individu dans une variable annuelle divisible en mensuel, cf https://github.com/openfisca/openfisca-france/issues/696
 - entre les revenus fonciers et les revenus locatifs (https://github.com/openfisca/openfisca-france/issues/861 et https://github.com/openfisca/openfisca-france/issues/1102)
 - entre [les revenus de remplacement et les revenus imposables](https://github.com/openfisca/openfisca-france/issues/591), voir aussi [#1150](https://github.com/openfisca/openfisca-france/pull/1150)
 - [entre les rpns déclarés par Mes Aides et les revenus non salariés fiscaux](https://github.com/openfisca/openfisca-france/issues/564)
