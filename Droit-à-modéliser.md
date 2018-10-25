@@ -1,5 +1,9 @@
 Cette page recense les dispositifs législatifs, de petite ou de grande envergure, que le modèle actuel ne couvre pas et qu'il serait souhaitable de modéliser.
 
+## Prestations sociales pour les DOM
+
+Partiellement sourcées [ici](https://github.com/openfisca/openfisca-france/issues/647); certains de ces dispositifs ne sont pas encore codés pour tenir compte de la résidence dans les DOM, il s'agit donc d'intégrer les paramètres pour les DOM mais aussi de généraliser les formules. Il y a également une question potentielle de cohérence dans la façon dont ces différentes formules traitent la modulation des paramètres selon le lieu de résidence.
+
 ## [Divers dispositifs](https://github.com/openfisca/openfisca-france/issues/1023) de l'impôt sur le revenu
 
 Certains dispositifs de l'impôt sur le revenu sont manquants dans Openfisca : 
