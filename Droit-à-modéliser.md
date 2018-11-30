@@ -48,6 +48,8 @@ Nécessite
 - les [grilles d'indice en fonction des corps, grade et échelon](https://github.com/openfisca/openfisca-france/pull/729) dans un format explorable
 - les [zones d'indemnité de résidence](https://github.com/openfisca/openfisca-france/issues/487)
 
+Pourrait être aidé grâce à la publication sur data.gouv.fr (suite à une demande CADA de l'association Ouvre Boîte, semble-t-il) des [référentiels du CISIRH](https://www.data.gouv.fr/en/datasets/description-du-noyau-rh-fpe-base-de-donnees-des-nomenclatures-et-referentiels-des-regles-rh-de-la-fonction-publique-detat/).
+
 ## Ajout du régime des micro-bénéfices agricoles (depuis 2016 )
 
 Comme décrit dans la PR #917, le **régime du forfait agricole** qui s'appliquait aux agriculteurs dont les recettes ne dépassaient pas un certain plafond est remplacé à partir de l'imposition des revenus 2016 par le **régime du micro-bénéfice agricole**. La formule de calcul ainsi que les paramètres sont modifiés.
