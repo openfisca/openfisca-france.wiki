@@ -14,5 +14,6 @@ Incohérences à corriger:
 - extraire les revenus annuels fictifs entrant dans rsa_base_ressources_patrimoine_individu dans une variable annuelle divisible en mensuel, cf https://github.com/openfisca/openfisca-france/issues/696
 - entre [les revenus de remplacement et les revenus imposables](https://github.com/openfisca/openfisca-france/issues/591), voir aussi [#1150](https://github.com/openfisca/openfisca-france/pull/1150)
 - [entre les rpns déclarés par Mes Aides et les revenus non salariés fiscaux](https://github.com/openfisca/openfisca-france/issues/564), voir aussi [#1201](https://github.com/openfisca/openfisca-france/issues/1201)
+- et également rpns_individu, cf [#1220](https://github.com/openfisca/openfisca-france/issues/1220)
 - concernant les [variables de patrimoine](https://github.com/openfisca/openfisca-france/issues/872)
 - différentes notions de "handicap" ou "invalidite" coexistent; c'est cohérent avec les textes de loi qui les définissent de façons diverses, mais il n'est pas toujours facile de savoir quelle variable correspond à quel concept référencé par quel texte; il conviendrait d'ajouter des références législatives et de regrouper ces concepts afin d'éviter des confusions.
