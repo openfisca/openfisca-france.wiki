@@ -19,4 +19,9 @@ Afin de faciliter la prise en compte d'une issue par la communauté, il s'agit d
 
 ## Cas des issues `roadmap` d'une institution
 
-# Comment accompagner une _pull request_
+Certaines issues comprennent dans leur titre le terme `roadmap`.
+Celles-ci ont pour objet d'expliciter les champs d'action principaux d'une équipe et les jalons.
+Exemple : [openfisca-france#1404](https://github.com/openfisca/openfisca-france/issues/1404)
+
+Il n'est pas attendu de traitement de ce type d'issue par les mainteneurs si ce n'est la prise en compte des délais dans la priorisation de leurs activités.
+
