@@ -11,4 +11,12 @@ Les recommandations de ce document sont proposées pour discussion par la commun
 
 # Comment accompagner une _issue_
 
+Afin de faciliter la prise en compte d'une issue par la communauté, il s'agit de :
+- remercier l'intervenant pour son dépôt de l'issue
+- s'assurer que le problème est bien décrit et reproductible (ceci est facilité par le [template d'issue](https://github.com/openfisca/openfisca-france/blob/master/.github/ISSUE_TEMPLATE.md))
+- expliciter les jalons éventuels de l'intervenant ayant ouvert l'issue
+- faire explicitement appel aux personnes spécialisées dans le domaine lorsque cela est nécessaire 
+
+## Cas des issues `roadmap` d'une institution
+
 # Comment accompagner une _pull request_
