@@ -6,15 +6,15 @@ Les recommandations de ce document sont proposées pour discussion par la commun
 
 OpenFisca France a pour ambition d'être une représentation exécutable des aspects calculables du droit français, notamment social, fiscal et du travail.
 
-Les manifestations les plus notables de cette intention sont:
+Les manifestations les plus notables de cette intention sont :
 - une API de calcul exposée via le web
 - un référentiel des éléments du modèle (variables, paramètres, entités…), accessible par le web
 
 Le code source d'OpenFisca étant ouvert, toute personne est libre de le réutiliser en l'état et de le modifier pour l'adapter à ses besoins. Pour autant, la communauté OpenFisca n'intègre les modifications proposées comme contributions que sous certaines conditions.
 
-Les contributions sont pertinentes quant elles constituent une évolution du système socio-fiscal sous la forme de variables, formules ou paramètres; ou une amélioration technique de l'existant. Les contributions qui ajoutent un nouveau "modèle d'exploitation" sont intrinsèquement plus difficiles à relire et évaluer, donc à intégrer.
+Les contributions sont pertinentes quant elles constituent une évolution du système socio-fiscal sous la forme de variables, formules ou paramètres, ou une amélioration technique de l'existant. Les contributions qui ajoutent un nouveau "modèle d'exploitation" sont intrinsèquement plus difficiles à relire et évaluer, donc à intégrer.
 
-Si vous vous proposer de contribuer à OpenFisca un travail qui présente l'une des caractéristiques ci-desous, nous vous invitons à prendre préalablement contact avec les mainteneurs pour guider vos contributions:
+Si vous vous proposer de contribuer à OpenFisca un travail qui présente l'une des caractéristiques ci-desous, nous vous invitons à prendre préalablement contact avec les mainteneurs pour guider vos contributions :
 - contribution autre que l'ajout d'une variable, d'un paramètre, d'une formule
 - modifications très substantielles (de nombreuses formules) du modèle
 
@@ -22,7 +22,7 @@ Si vous vous proposer de contribuer à OpenFisca un travail qui présente l'une 
 
 Une Pull Request représente l'aboutissement d'un travail de contribution, et l'étape qui précède immédiatement l'intégration de celle-ci dans OpenFisca-France.
 
-Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogations suivantes:
+Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogations suivantes :
 
 ## Définition du besoin usager
 - de quel demande découle cette fonctionnalité ?
@@ -52,3 +52,5 @@ Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogation
 - cette couverture de test est-elle suffisante pour en assurer la non régression ?
 
 # Commentaires
+
+[🤔 @sandcha] Dans la section `Apport fonctionnel`, nous évoquons `quels sont les apports les plus substantiels de votre travail ?` : N'est-ce pas un peu vaste ? Une fois l'apport substantiel principal identifié, en quoi est-ce que cela peut guider la décision d'ouvrir la PR ? On peut interpréter cela en `quels sont les calculs principaux apportés par votre travail ?` (ce que nous souhaiterions ?) ou `votre proposition a-t-elle un apport substantiel ?` (ce qui ne devrait pas être une question ou venir à la revue ?)
