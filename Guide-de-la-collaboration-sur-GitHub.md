@@ -1,3 +1,6 @@
+> Statut de cette page: RFC
+> Les recommandations de ce document sont proposées pour discussion par la communauté. Pour apporter un commentaire, éditez cette page à la section "Commentaires" ci-dessous, intervenez sur le Slack ou ouvrez une issue sur le dépôt.
+
 Les équipes intervenant sur le dépôt `openfisca-france` collaborent sur différents aspects : 
 * elles partagent des identifications d'erreurs ou d'amélioration sous forme d'Issues
 * elles ouvrent à la discussion de sujets par des Issues d'appels à commentaires (RFC)
@@ -9,3 +12,5 @@ L'ensemble de ces échanges sont régis par les usages de l'outil `git`, du serv
 ## Proposer une contribution par une Pull Request
 
 [GitHub - Proposing changes to your work with pull requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/proposing-changes-to-your-work-with-pull-requests)
+
+## Commentaires
