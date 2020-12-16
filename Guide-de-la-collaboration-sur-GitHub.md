@@ -1,5 +1,6 @@
-> Statut de cette page: RFC
-> Les recommandations de ce document sont proposées pour discussion par la communauté. Pour apporter un commentaire, éditez cette page à la section "Commentaires" ci-dessous, intervenez sur le Slack ou ouvrez une issue sur le dépôt.
+> Statut de cette page: RFC  
+> Les recommandations de ce document sont proposées pour discussion par la communauté. Pour apporter un commentaire, vous pouvez éditer cette page à la section "Commentaires" ci-dessous, intervenir sur le Slack OpenFisca ou ouvrir une issue sur le dépôt. 🙂 
+
 
 Les équipes intervenant sur le dépôt `openfisca-france` collaborent sur différents aspects : 
 * elles partagent des identifications d'erreurs ou d'amélioration sous forme d'Issues
