@@ -12,7 +12,7 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 
 ## Variables intermédiaires
 
-- Par défaut, on minimise le nombre de variables intermédiaires. _Sinon, on a un risque de doublon et un coût mémoire._
+- Par défaut, on minimise le nombre de variables intermédiaires. _Sinon, on a un risque de doublon, un coût mémoire et une perte de découvrabilité. Voir par exemple les variables créées dans [le code M de la DGFIP](https://gitlab.adullact.net/dgfip/ir-calcul/-/blob/master/sources2019m_8_0/tgvI.m?expanded=true&viewer=simple)._
 - Une variable intermédiaire peut être créée si la définition qu'elle modélise est réutilisable, complexe, ou si son implémentation est vraiment trop lourde. L'arbitrage se fait donc en priorité sur la complexité de la formule de calcul.
 
 
