@@ -25,7 +25,7 @@ Une Pull Request représente l'aboutissement d'un travail de contribution, et l'
 Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogations suivantes :
 
 ## Définition du besoin usager
-- de quel demande découle cette fonctionnalité ?
+- de quelle demande découle cette fonctionnalité ?
 - dans quel contexte cette fonctionnalité serait-elle utilisée ?
 - quelles exigences de qualité (précision du calcul, mise à jour des données) en résulte ?
 
