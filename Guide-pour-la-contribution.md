@@ -51,6 +51,32 @@ Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogation
 - avez-vous doté cette PR d'un ensemble de cas de test qui en documente le fonctionnement ?
 - cette couverture de test est-elle suffisante pour en assurer la non régression ?
 
+# Méthode de contribution relative au chantier d'harmonisation
+
+En 2021, il a été décidé de favoriser le reversement des travaux de l'Institut des Politiques Publiques vers OpenFisca. Cela implique de travailler sur des fichiers communs, notamment les fichiers de **paramètres**. Il a donc été enclanché le projet d'**harmonisation**, qui vise à fusionner les paramètres IPP et les paramètres OF tels qu'ils l'étaient.
+
+Ces fichiers avaient divergé, par leur présence, pas tous n'existent dans l'un ou l'autre repo, et par leur contenu, notamment les différents champs des métadonnées. Cette fusion indiquait donc de:
+1. Choisir les champs à garder/supprimer
+2. Déterminer les règles de remplissage de chaque champ
+3. Déterminer une méthode de travail pour réaliser l'harmonisation
+
+Une partie des règles listées dans la section **Bonnes pratiques de la modélisation** est donc issue de ce travail. Quant à la méthode de travail, nous allons la détailler ci-dessous.
+
+## Principes généraux
+
+La première règle de l'harmonisation est de **ne perdre aucune information** en cours de route. Cela implique notamment que les `#commentaires` trouvés dans les fichiers .yaml sont déplacés dans le champ `notes`.
+
+La deuxième règle est de **se plier aux formalismes décidés par la communauté OpenFisca** (cf. section *Bonnes pratiques de modélisation*). Dans les cas où les règles ne sont pas exhaustives et où il faudrait faire des choix, la recommandation est la suivante:
+- Expliciter le problème et le choix fait sur la PR
+- Faire remonter la question en *issue* et ouvrir aux propositions en RFC
+- Détailler le choix final de la conduite à tenir sur le présent WiKi
+
+L'objectif est de garder un maximum de cohérence dans le travail effectué.
+
+## Méthode itérative et collaboration
+
+
+
 # Commentaires
 
 [🤔 @sandcha] Dans la section `Apport fonctionnel`, nous évoquons `quels sont les apports les plus substantiels de votre travail ?` : N'est-ce pas un peu vaste ? Une fois l'apport substantiel principal identifié, en quoi est-ce que cela peut guider la décision d'ouvrir la PR ? On peut interpréter cela en `quels sont les calculs principaux apportés par votre travail ?` (ce que nous souhaiterions ?) ou `votre proposition a-t-elle un apport substantiel ?` (ce qui ne devrait pas être une question ou venir à la revue ?)
