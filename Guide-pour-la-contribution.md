@@ -63,10 +63,11 @@ Ces fichiers avaient divergé, par leur présence, pas tous n'existent dans l'un
 Une partie des règles listées dans la section **Bonnes pratiques de la modélisation** est donc issue de ce travail. Quant à la méthode de travail, nous allons la détailler ci-dessous.
 
 ## Principes généraux
-
 La première règle de l'harmonisation est de **ne perdre aucune information** en cours de route. Cela implique notamment que les `#commentaires` trouvés dans les fichiers .yaml sont déplacés dans le champ `notes`.
 
-La deuxième règle est de **se plier aux formalismes décidés par la communauté OpenFisca** (cf. section *Bonnes pratiques de modélisation*). Dans les cas où les règles ne sont pas exhaustives et où il faudrait faire des choix, la recommandation est la suivante:
+La deuxième règle est de respecter l'arborescence IPP dans le dossier `parameters`. Cela implique donc de déplacer les fichiers de paramètres au fur et à mesure de l'harmonisation. Et donc d'updater les chemins correspondants dans le code des variables.
+
+La troisième règle est de **se plier aux formalismes décidés par la communauté OpenFisca** (cf. section *Bonnes pratiques de modélisation*). Dans les cas où les règles ne sont pas exhaustives et où il faudrait faire des choix, la recommandation est la suivante:
 - Expliciter le problème et le choix fait sur la PR
 - Faire remonter la question en *issue* et ouvrir aux propositions en RFC
 - Détailler le choix final de la conduite à tenir sur le présent WiKi
@@ -75,6 +76,40 @@ L'objectif est de garder un maximum de cohérence dans le travail effectué.
 
 ## Méthode itérative et collaboration
 
+### Démarrage
+Afin de permettre des revues faciles, les PR doivent rester de taille raisonnable. Pour cela, on s'attaque à l'harmonisation par sous-dossiers. L'idée est de choisir un dossier (côté IPP) avec un nombre raisonnable de paramètres (environ 10-20).
+
+On ouvre ensuite une branche au nom du dossier, par exemple `harmonisation_csg_crds` et on la pousse immédiatement pour indiquer que ce travail est en cours. 
+
+On peut ouvrir la PR associée en draft pour y noter ses questionnements et décisions au fur et à mesure.
+
+### Arborescence
+Côté OpenFisca, on recréée l'arborescence IPP du dossier `parameters` jusqu'à notre sous-dossier. S'il faut renommer des dossiers, il faut penser à **changer les chemins** des paramètres affectés dans le code Python.
+
+Chaque dossier et sous-dossier doit contenir un fichier `index.yaml` qui contient les informations suivantes:
+- `description` : reprend en français l'arborescence qui mène à ce dossier, ce qui donne une description exhaustive et unique de ce noeud
+- `ux_name` : ce nom court détaille ce noeud par rapport au noeud en amont. Il est choisi de telle façon que l'enchaînement des `ux_name` des `index.yaml` de tous les noeuds jusqu'à un paramètre donne une description unique et exhaustive de ce paramètre.
+- `description_en` : la description en anglais de ce noeud
+
+Par exemple, dans le dossier `openfisca_france/parameters/prelevements_sociaux/contributions_sociales/csg/chomage`, le fichier `index.yaml` sera:
+
+```
+description: Contribution Sociale Généralisée (CSG) sur les allocations chômage
+metadata:
+  ux_name: Allocations chômage
+  description_en:
+
+```
+### Harmonisation
+Une fois le dossier créé/renommé côté OpenFisca, il s'agit de reverser l'information des paramètres IPP dedans. Pour cela, il va falloir **découper** les `.yaml` IPP qui contiennent souvent plusieurs paramètres. En effet, côté OpenFisca, on a toujours **un seul paramètre par fichier**, à l'exception des barèmes qui contiennent un seuil et un taux.
+
+#### Paramètres existants
+Si le paramètre que l'on veut reverser existe déjà côté OpenFisca: il suffit d'ajouter les champs et/ou valeurs du paramètre IPP dans le paramètre OpenFisca, en respectant les règles de bonne pratiques (cf. section ci-dessus).
+
+Pour les références, par défaut on transfère **toutes les références** IPP qui sont postérieures à la première valeur du paramètre, à moins d'être sûr qu'elles ne concernent pas ce paramètre, mais un autre paramètre du yaml. En effet, il est possible d'avoir des références qui ne correspondent pas à une date de changement de `value` d'un paramètre, mais qui lui sont bien associées, en indiquant par exemple un changement de place de l'article de loi, d'assiette ou autre.
+
+#### Ajout de paramètres
+Si on est face à des paramètres IPP qui n'existent pas côté OpenFisca, il faudra les créer. Avant tout, on fait une recherche poussée pour vérifier qu'ils n'existent pas ailleurs dans OpenFisca. Une recherche par `value` peut se révéler très efficace.
 
 
 # Commentaires
