@@ -1,5 +1,8 @@
 Ces lignes directrices documentent les consensus construits au sein de la communauté de personnes qui modélisent le modèle socio-fiscal français depuis des années, au fur et à mesure que des questions sont apparues.
 
+Un point important d'étape date de 2021, où deux RFC, respectivement sur les [variables](https://github.com/openfisca/openfisca-france/issues/1618#issuecomment-896886072) et les [paramètres](https://github.com/openfisca/openfisca-france/issues/1672) ont été menées pour établir un consensus sur cette mise en forme. Les raisons des choix faits à l'époque sont détaillés dessus.
+
+
 ## Variables
 
 ### Nommage des variables
