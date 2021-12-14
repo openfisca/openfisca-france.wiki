@@ -20,9 +20,77 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 
 ## Paramètres
 
-### Ajouter ou updater un paramètre
+### Principes généraux
+Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
-### Règles spécifiques à chaque champ
+Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations dans le champs `notes`
+
+### Règles spécifiques aux métadonnées de paramètres
+
+#### label
+
+#### values
+La question des `null` ? Attention pour les seuils des barèmes ça n'est pas autorisé.
+
+#### metadata/last_review
+
+#### metadata/short_label
+
+#### metadata/reference
+La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
+
+On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clés sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
+
+- - - -
+
+<details>
+
+- Nom : `reference`
+- Type : Dictionnaire
+- Objet : référence légale, identifier la loi de laquelle provient le paramètre.
+- Échelle de déclaration : Champ `metadata`
+- Cas d'usage :
+  - Vérifier la validité d'une formule en consultant son origine légale.
+  - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+- Exemples :
+```diff
++   "Site Pôle Emploi": "https://www.pole-emploi.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/aides-financieres-aux-jeunes-dip.html"
+```
+```diff
++  base:
++    values:
++      2020-05-01:
++        value: 150
++      2020-06-01:
++        value: null
++      2020-10-01:
++        value: 150
++  metadata:
++        reference:
++           2020-05-01:
++               Décret n°2020-519 du 5 mai 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
++           2020-06-01:
++               Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
++      2020-10-01:     
++           Décret n°2020-1453 du 27 novembre 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
+```
+
+</details>
+
+- - - -
+
+
+#### metadata/official_journal_date
+Anciennement `date_parution_journal_officiel` côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
+Il se compose
+
+#### metadata/notes
+
+#### metadata/description_en
+
+#### documentation
+
+
 
 ## Tests 
 
