@@ -1,4 +1,4 @@
-Ces lignes directrices documentent les consensus construits au sein de la communauté de personnes qui modélisent le modèle socio-fiscal français depuis des années, au fur et à mesure que les tensions sont apparues.
+Ces lignes directrices documentent les consensus construits au sein de la communauté de personnes qui modélisent le modèle socio-fiscal français depuis des années, au fur et à mesure que des questions sont apparues.
 
 ## Variables
 
@@ -28,6 +28,27 @@ Par convention, les `#commentaires` sont interdits, et seront supprimés automat
 ### Règles spécifiques aux métadonnées de paramètres
 
 #### label
+Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
+Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence du dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
+
+- - - -
+
+<details>
+
+- Nom : `label`
+- Type : Langage naturel limité à 420 caractères, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
+- Objet : Donner un nom lisible au paramètre.
+- Échelle de déclaration : Paramètre.
+- Cas d'usage :
+  - Désambiguer un paramètre dont le nom est une abréviation.
+  - Rechercher et afficher un paramètre dans l'explorateur de législation.
+- Exemples :
+  - `"Contribution sociale généralisée (CSG) sur les allocations chômage"`
+  - `"Contribution exceptionnelle sur les hauts revenus"`
+
+</details>
+
+- - - - 
 
 #### values
 La question des `null` ? Attention pour les seuils des barèmes ça n'est pas autorisé.
