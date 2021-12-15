@@ -299,7 +299,22 @@ Dans le cas 4, cette référence étant un peu plus large que la `value`, il fau
 
 <br/><br/>
 
+#### 2 - Le `short_label` peut porter à confusion
 
+Dans certains cas, le `short_label`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
+
+Exemple:
+Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `short_label` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
+
+`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit`
+
+
+Cependant, on va s'autoriser un peu de redondance par souci de clarification:
+`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Allocations chômage / CSG imposable / Taux réduit`
+
+Ceci permet de souligner deux choses:
+- La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
+- Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
 
 
 <br/><br/>
