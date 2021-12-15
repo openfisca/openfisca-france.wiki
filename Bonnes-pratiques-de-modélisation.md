@@ -250,13 +250,24 @@ Ce champ n’est **pas obligatoire**.
 
 <br/><br/>
 ### notes
-Le champ `notes` 
+Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il est voué à fusionner avec le champ `documentation` dans le futur.
 
 - - - - 
+<details>
+
+- Nom: `notes`
+- Type : Texte libre
+- Échelle de déclaration : Champ `metadata`
+- Cas d'usage :
+  - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+
+</details>
+
 - - - -
 <br/><br/>
 ### documentation
 Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques.
+
 - - - -
 
 <details>
@@ -266,7 +277,7 @@ Ce champ contient du texte libre qui contient des informations relatives au para
 - Échelle de déclaration : Racine du paramètre
 - Cas d'usage :
   - Indiquer les limites ou les choix faits pour la modélisation.
-  - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+  - Ajouter des information complémentaires.
 - Exemples :
   - ` À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.`
   - ` La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.`
@@ -323,6 +334,18 @@ Ceci permet de souligner deux choses:
 <br/><br/>
 
 ## Index
+Dans le dossier `parameters`, chaque sous-dossier doit contenir un fichier `index.yaml`, qui explicite le noeud correspondant. La création d'un tel fichier est **obligatoire** lors de l'ajout d'un dossier.
+
+Ce fichier se compose ainsi:
+```
+label: Cotisations du régime d'assurance maladie
+metadata:
+  short_label: Assurance Maladie
+  description_en: SSCs of the sickness scheme
+
+```
+
+Chacun de ces champs respecte les mêmes règles que pour les paramètres (cf. ci-dessus).
 
 <br/><br/>
 <br/><br/>
