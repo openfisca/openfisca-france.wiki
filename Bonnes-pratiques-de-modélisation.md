@@ -38,7 +38,6 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 
 - Nom : `label`
 - Type : Langage naturel limité à 420 caractères, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
-- Objet : Donner un nom lisible au paramètre.
 - Échelle de déclaration : Paramètre
 - Cas d'usage :
   - Désambiguer un paramètre dont le nom est une abréviation.
@@ -56,7 +55,7 @@ La question des `null` ? Attention pour les seuils des barèmes ça n'est pas au
 
 ### last_value_still_valid_on
 Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, sa date est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
-Elle est optionnelle et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
+Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
 La bonne pratique est de fournir la référence législative correspondante à date. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références, avec une date postérieure à la dernière date de value. On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
 - - - -
@@ -65,7 +64,6 @@ La bonne pratique est de fournir la référence législative correspondante à d
 
 - Nom : `last_value_still_valid_on`
 - Type : dictionnaire contenant une seule entrée, dont la valeur est une `date`.
-- Objet : Indique la dernière date à laquelle on a vérifié que la dernière valeur du paramètre est bien celle qui est encore en cours.
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
@@ -83,7 +81,7 @@ metadata:
 - - - - 
 
 ### short_label
-La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom s'inscrit dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
+La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 Ce champ n'est **pas obligatoire**.
 
@@ -92,7 +90,6 @@ Ce champ n'est **pas obligatoire**.
 
 - Nom : `short_label`
 - Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
-- Objet : nom court du paramètre, autorisant les abréviations les plus connues.
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
@@ -106,7 +103,7 @@ Ce champ n'est **pas obligatoire**.
 - - - -
 
 ### reference
-La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
+La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
 On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clés sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
 
@@ -116,7 +113,6 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
 
 - Nom : `reference`
 - Type : Dictionnaire
-- Objet : référence légale, identifier la loi de laquelle provient le paramètre.
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Vérifier la validité d'une formule en consultant son origine légale.
@@ -158,7 +154,6 @@ Ce champ n’est **pas obligatoire**.
 <details>
 
 - Nom : `official_journal_date`
-- Objet : date de la publication dans le journal officiel
 - Échelle de déclaration : Champ `value`
 - Cas d'usage :
   -  Pouvoir retrouver la publication dans le journal officiel 
@@ -187,12 +182,31 @@ Ce champ n’est **pas obligatoire**.
 
 - - - -
 
-### notes
-
 ### description_en
 
-### documentation
 
+### notes
+Le champ `notes` 
+
+### documentation
+Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques.
+- - - -
+
+<details>
+
+- Nom: `documentation`
+- Type : texte libre.
+- Échelle de déclaration : Champ `metadata`
+- Cas d'usage :
+  - Indiquer les limites ou les choix faits pour la modélisation.
+  - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+- Exemples :
+  - `  À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.`
+  - ` La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.`
+  - `Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.`
+```
+
+</details>
 
 
 ## Index
