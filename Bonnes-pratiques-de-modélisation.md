@@ -275,8 +275,35 @@ Ce champ contient du texte libre qui contient des informations relatives au para
 </details>
 
 - - - -
+
 <br/><br/>
 
+### FAQ - Cas particuliers et questions ouvertes
+Selon les paramètres, il arrive de rencontrer des cas un peu particuliers. Voici une liste des décisions prises pour chacun de ces cas. À noter qu'elles n'ont pas fait l'objet d'une RFC, et ne sont donc pas le résultat d'un consensus, mais plutôt de *bonnes pratiques observées*.
+
+<br/><br/>
+
+#### 1 - Ajout de références 'récentes'
+
+Est-ce que je peux ajouter une `reference` qui a une date postérieure à la dernière valeur du paramètre ? 
+
+Exemples:
+1. La référence (article) d'une valeur a changé, mais pas sa valeur.
+2. La seule référence en ma possession est postérieure à la dernière valeur.
+3. Le dispositif a changé (réforme) mais pas cette valeur.
+4. Je trouve une référence récente qui détaille un mécanisme ou une réforme.
+   
+Dans les cas 1, 2 et 3, on peut ajouter cette référence si celle-ci n'est pas redondante avec les références précédentes. (Par redondant, on entend: le même lien LégiFrance mais pas à la même date)
+
+Dans le cas 4, cette référence étant un peu plus large que la `value`, il faudra plutôt l'ajouter dans le champ `documentation`.
+
+<br/><br/>
+
+
+
+
+<br/><br/>
+<br/><br/>
 
 ## Index
 
