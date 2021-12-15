@@ -28,9 +28,7 @@ Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Cha
 
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations dans le champs `notes`
 
-### Règles spécifiques aux métadonnées de paramètres
-
-#### label
+### label
 Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence du dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
@@ -41,7 +39,7 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 - Nom : `label`
 - Type : Langage naturel limité à 420 caractères, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
 - Objet : Donner un nom lisible au paramètre.
-- Échelle de déclaration : Paramètre.
+- Échelle de déclaration : Paramètre
 - Cas d'usage :
   - Désambiguer un paramètre dont le nom est une abréviation.
   - Rechercher et afficher un paramètre dans l'explorateur de législation.
@@ -53,14 +51,41 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 
 - - - - 
 
-#### values
+### values
 La question des `null` ? Attention pour les seuils des barèmes ça n'est pas autorisé.
 
-#### metadata/last_review
+### last_value_still_valid_on
+Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, sa date est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
+Elle est optionnelle et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
-#### metadata/short_label
+La bonne pratique est de fournir la référence législative correspondante à date. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références, avec une date postérieure à la dernière date de value. On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
+- - - -
 
-#### metadata/reference
+<details>
+
+- Nom : `last_value_still_valid_on`
+- Type : dictionnaire contenant une seule entrée, dont la valeur est une `date`.
+- Objet : Indique la dernière date à laquelle on a vérifié que la dernière valeur du paramètre est bien celle qui est encore en cours.
+- Échelle de déclaration : Champ `metadata`
+- Cas d'usage :
+  - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
+  - Indiquer en front la dernière date de validité du code
+- Exemple :
+```diff
+values :
+    1978-01-01 :
+        value : 0.005
+metadata:
++  last_value_still_valid_on: 2021-10-17
+```
+</details>
+
+- - - - 
+
+### short_label
+
+
+### reference
 La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
 On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clés sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
@@ -104,17 +129,19 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
 - - - -
 
 
-#### metadata/official_journal_date
+### official_journal_date
 Anciennement `date_parution_journal_officiel` côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 Il se compose
 
-#### metadata/notes
+### notes
 
-#### metadata/description_en
+### description_en
 
-#### documentation
+### documentation
 
 
+
+## Index
 
 ## Tests 
 
