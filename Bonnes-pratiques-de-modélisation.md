@@ -85,6 +85,7 @@ metadata:
 ### short_label
 La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom s'inscrit dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
+Ce champ n'est **pas obligatoire**.
 
 - - - - 
 <details>
@@ -149,8 +150,42 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
 
 
 ### official_journal_date
-Anciennement `date_parution_journal_officiel` côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
-Il se compose
+Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
+Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. Il est donc inséré dans le noeud `value` pour éviter les répétitions des clefs (et donc le risque d’erreur). S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
+Ce champ n’est **pas obligatoire**.
+- - - -
+
+<details>
+
+- Nom : `official_journal_date`
+- Objet : date de la publication dans le journal officiel
+- Échelle de déclaration : Champ `value`
+- Cas d'usage :
+  -  Pouvoir retrouver la publication dans le journal officiel 
+- Exemples :
+```diff
+- metadata :
+- official_journal_date :
+-  2021-01-01 : 2020-12-21, 2020-12-01
+```
+```diff
++ values :
++ 2021-01-01 :
++  value : 200
++  reference :
++    - "Article 2 du Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
++     - "Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
++  official_journal_date : 2020-12-21
++ 2018-10-01 :
++  value : 190
++  reference :
++    - "Article 2 du Décret n°2020-726 du 12 juin 2018: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
++      - "Décret n°2020-743 du 10 juin 2018: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
++  official_journal_date : [2018-06-12, 2018-06-10]
+```
+</details>
+
+- - - -
 
 ### notes
 
