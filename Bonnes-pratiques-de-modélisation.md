@@ -305,12 +305,14 @@ Dans certains cas, le `short_label`, même présenté dans son contexte d'arbore
 
 Exemple:
 Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `short_label` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
-
-`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit`
-
+- - - -
+*Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit*
+- - - -
 
 Cependant, on va s'autoriser un peu de redondance par souci de clarification:
-`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Allocations chômage / CSG imposable / Taux réduit`
+- - - -
+*Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / **Allocations** chômage / **CSG** imposable / Taux réduit*
+- - - -
 
 Ceci permet de souligner deux choses:
 - La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
