@@ -26,11 +26,11 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 ### Principes généraux
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
-Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations dans le champs `notes`
+Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 
 ### label
 Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
-Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence du dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
+Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
 - - - -
 
@@ -38,7 +38,7 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 
 - Nom : `label`
 - Type : Langage naturel limité à 420 caractères, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
-- Échelle de déclaration : Paramètre
+- Échelle de déclaration : Racine du paramètre
 - Cas d'usage :
   - Désambiguer un paramètre dont le nom est une abréviation.
   - Rechercher et afficher un paramètre dans l'explorateur de législation.
@@ -54,7 +54,7 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 La question des `null` ? Attention pour les seuils des barèmes ça n'est pas autorisé.
 
 ### last_value_still_valid_on
-Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, sa date est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
+Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
 La bonne pratique est de fournir la référence législative correspondante à date. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références, avec une date postérieure à la dernière date de value. On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
@@ -63,7 +63,7 @@ La bonne pratique est de fournir la référence législative correspondante à d
 <details>
 
 - Nom : `last_value_still_valid_on`
-- Type : dictionnaire contenant une seule entrée, dont la valeur est une `date`.
+- Type : Date
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
@@ -103,9 +103,9 @@ Ce champ n'est **pas obligatoire**.
 - - - -
 
 ### reference
-La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
+Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
-On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clés sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
+On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clefs sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
 
 - - - -
 
@@ -119,18 +119,15 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
 - Exemples :
 ```diff
-+   "Site Pôle Emploi": "https://www.pole-emploi.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/aides-financieres-aux-jeunes-dip.html"
-```
-```diff
-+  base:
-+    values:
-+      2020-05-01:
-+        value: 150
-+      2020-06-01:
-+        value: null
-+      2020-10-01:
-+        value: 150
-+  metadata:
+  base:
+    values:
+      2020-05-01:
+        value: 150
+      2020-06-01:
+        value: null
+      2020-10-01:
+        value: 150
+  metadata:
 +        reference:
 +           2020-05-01:
 +               Décret n°2020-519 du 5 mai 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
@@ -159,23 +156,18 @@ Ce champ n’est **pas obligatoire**.
   -  Pouvoir retrouver la publication dans le journal officiel 
 - Exemples :
 ```diff
-- metadata :
-- official_journal_date :
--  2021-01-01 : 2020-12-21, 2020-12-01
-```
-```diff
-+ values :
-+ 2021-01-01 :
-+  value : 200
-+  reference :
-+    - "Article 2 du Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
-+     - "Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
+ values :
+ 2021-01-01 :
+  value : 200
+  reference :
+    - "Article 2 du Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
+    - "Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
 +  official_journal_date : 2020-12-21
-+ 2018-10-01 :
-+  value : 190
-+  reference :
-+    - "Article 2 du Décret n°2020-726 du 12 juin 2018: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
-+      - "Décret n°2020-743 du 10 juin 2018: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
+ 2018-10-01 :
+  value : 190
+  reference :
+    - "Article 2 du Décret n°2020-726 du 12 juin 2018: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
+    - "Décret n°2020-743 du 10 juin 2018: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
 +  official_journal_date : [2018-06-12, 2018-06-10]
 ```
 </details>
@@ -195,16 +187,15 @@ Ce champ contient du texte libre qui contient des informations relatives au para
 <details>
 
 - Nom: `documentation`
-- Type : texte libre.
-- Échelle de déclaration : Champ `metadata`
+- Type : Texte libre
+- Échelle de déclaration : Racine du paramètre
 - Cas d'usage :
   - Indiquer les limites ou les choix faits pour la modélisation.
   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
 - Exemples :
-  - `  À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.`
-  - ` La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.`
+  - ` À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.`
+  - ` La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.`
   - `Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.`
-```
 
 </details>
 
