@@ -83,7 +83,26 @@ metadata:
 - - - - 
 
 ### short_label
+La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom s'inscrit dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
+Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
+- - - - 
+<details>
+
+- Nom : `short_label`
+- Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
+- Objet : nom court du paramètre, autorisant les abréviations les plus connues.
+- Échelle de déclaration : Champ `metadata`
+- Cas d'usage :
+  - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
+  - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
+- Exemples :
+  - `Taux réduit`
+  - `Fonds national d'aide au logement (FNAL)`
+
+</details>
+
+- - - -
 
 ### reference
 La question des références est primordiale. Une référence législative est **exigée** à chaque ajout ou modification d'une valeur. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
