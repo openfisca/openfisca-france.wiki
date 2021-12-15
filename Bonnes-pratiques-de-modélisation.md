@@ -2,7 +2,8 @@ Ces lignes directrices documentent les consensus construits au sein de la commun
 
 Un point important d'étape date de 2021, où deux RFC, respectivement sur les [variables](https://github.com/openfisca/openfisca-france/issues/1618#issuecomment-896886072) et les [paramètres](https://github.com/openfisca/openfisca-france/issues/1672) ont été menées pour établir un consensus sur cette mise en forme. Les raisons des choix faits à l'époque sont détaillés dessus.
 
-
+<br/><br/>
+<br/><br/>
 ## Variables
 
 ### Nommage des variables
@@ -20,14 +21,13 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 - Par défaut, on minimise le nombre de variables intermédiaires. _Sinon, on a un risque de doublon, un coût mémoire et une perte de découvrabilité. Voir par exemple les variables créées dans [le code M de la DGFIP](https://gitlab.adullact.net/dgfip/ir-calcul/-/blob/master/sources2019m_8_0/tgvI.m?expanded=true&viewer=simple)._
 - Une variable intermédiaire peut être créée si la définition qu'elle modélise est réutilisable, complexe, ou si son implémentation est vraiment trop lourde. L'arbitrage se fait donc en priorité sur la complexité de la formule de calcul.
 
-
+<br/><br/>
+<br/><br/>
 ## Paramètres
-
-### Principes généraux
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
-
+<br/><br/>
 ### label
 Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
@@ -49,12 +49,81 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 </details>
 
 - - - - 
+<br/><br/>
+### values / brackets
+Le champ `values` contient les valeurs des paramètres à partir de leur date **d'entrée en vigueur**.
 
-### values
-La question des `null` ? Attention pour les seuils des barèmes ça n'est pas autorisé.
+Dans le cas d'un **barème**, ce champ se nomme `brackets` et contient deux sous unités: un seuil (`threshold`) et une valeur (qui peut être un taux `rate`, un montant `amount`, ...)
 
+Lorsqu'un dispositif est éteint, les values passent à `null`.
+
+- - - - 
+<details>
+
+- Nom : `values` ou `brackets`
+- Type : Float
+- Échelle de déclaration : Racine du paramètre
+- Exemples :
+  - Dans le cas d'un paramètre simple:
+```
+values:
+    1995-01-01:
+      value: null
+    1994-07-01:
+      value: 74.01
+    1993-01-01:
+      value: 72.92
+    1992-07-01:
+      value: 71.98
+    1992-01-01:
+      value: 70.71
+```
+  - Dans le cas d'un barème:
+```
+brackets:
+  - rate:
+      1967-10-01:
+        value: 0.095
+      1970-08-01:
+        value: 0.1025
+      1981-11-01:
+        value: 0.0545
+      1984-01-01:
+        value: null
+    threshold:
+      1967-10-01:
+        value: 0.0
+      1984-01-01:
+        value: null
+  - rate:
+      1967-10-01:
+        value: 0.02
+      1976-01-01:
+        value: 0.025
+      1981-11-01:
+        value: 0.08
+      1984-01-01:
+        value: 0.126
+      1992-01-01:
+        value: 0.128
+      2016-01-01:
+        value: 0.1284
+      2018-01-01:
+        value: 0.13
+    threshold:
+      1967-10-01:
+        value: 1.0
+      1984-01-01:
+        value: 0.0
+```
+</details>
+
+- - - -
+
+<br/><br/>
 ### last_value_still_valid_on
 Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
+
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
 La bonne pratique est de fournir la référence législative correspondante à date. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références, avec une date postérieure à la dernière date de value. On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
@@ -79,10 +148,12 @@ metadata:
 </details>
 
 - - - - 
-
+<br/><br/>
 ### short_label
 La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
+
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
+
 Ce champ n'est **pas obligatoire**.
 
 - - - - 
@@ -101,7 +172,7 @@ Ce champ n'est **pas obligatoire**.
 </details>
 
 - - - -
-
+<br/><br/>
 ### reference
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
@@ -140,11 +211,12 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
 </details>
 
 - - - -
-
-
+<br/><br/>
 ### official_journal_date
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
+
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. Il est donc inséré dans le noeud `value` pour éviter les répétitions des clefs (et donc le risque d’erreur). S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
+
 Ce champ n’est **pas obligatoire**.
 - - - -
 
@@ -173,13 +245,16 @@ Ce champ n’est **pas obligatoire**.
 </details>
 
 - - - -
-
+<br/><br/>
 ### description_en
 
-
+<br/><br/>
 ### notes
 Le champ `notes` 
 
+- - - - 
+- - - -
+<br/><br/>
 ### documentation
 Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques.
 - - - -
@@ -199,9 +274,14 @@ Ce champ contient du texte libre qui contient des informations relatives au para
 
 </details>
 
+- - - -
+<br/><br/>
+
 
 ## Index
 
+<br/><br/>
+<br/><br/>
 ## Tests 
 
 - Les tests doivent être faits sur les variables le plus en aval possible. Les différents cas doivent être distingués par des différences d'attributs en amont et non avec des valeurs différentes pour les variables intermédiaires. _Sinon, le risque est de ne pas arriver à tester des situations réelles mais des abstractions partielles._
