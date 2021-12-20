@@ -4,6 +4,7 @@ Un point important d'étape date de 2021, où deux RFC, respectivement sur les [
 
 <br/><br/>
 <br/><br/>
+
 ## Variables
 
 ### Nommage des variables
@@ -23,6 +24,7 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 
 <br/><br/>
 <br/><br/>
+
 ## Paramètres
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
@@ -51,11 +53,17 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 - - - - 
 <br/><br/>
 ### values / brackets
-Le champ `values` contient les valeurs des paramètres à partir de leur date **d'entrée en vigueur**.
+Le champ `values` contient les valeurs des paramètres à partir de leur date **d'application** (cf. plus bas).
 
 Dans le cas d'un **barème**, ce champ se nomme `brackets` et contient deux sous unités: un seuil (`threshold`) et une valeur (qui peut être un taux `rate`, un montant `amount`, ...)
 
 Lorsqu'un dispositif est éteint, les values passent à `null`.
+
+La date associée à un paramètre étant celle appliquée pour les simulations, il s'agit de la date **d'entrée en application du point de vue du calcul du dispositif**. Or, cette date peut être différente de la date de publication du texte (elle peut être mentionnée à la fin du texte officiel qui met en place la réforme, dans un décret d'application, etc.)
+
+*Pour l'IR, il y a une subtilité supplémentaire: d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  D'autre part, la convention actuelle dans Openfisca est en "année revenus", c'est-à-dire que la variable `irpp` pour une année N correspond, non pas à l'IR de la déclaration de revenus faite en année N, mais à l'IR au titre des revenus de l'année N (déclaration en N+1).*
+
+*Donc, les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiquement au 01/01/N. Une alternative serait une convention en "année paiement" (l'`irpp` de l'année N serait l'impôt effectivement payé en N), mais l'impôt sur les revenus N n'est pas forcément payé en N+1. N+1 n'est que la date de déclaration. Pour le paiement, il y a maintenant le prélèvement à la source et avant, il y avait un système d'acomptes et chaque contribuable pouvait choisir entre différentes options.*
 
 - - - - 
 <details>
