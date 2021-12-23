@@ -181,6 +181,7 @@ Ce champ n'est **pas obligatoire**.
 
 - - - -
 <br/><br/>
+
 ### reference
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
@@ -207,13 +208,26 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
       2020-10-01:
         value: 150
   metadata:
-+        reference:
-+           2020-05-01:
-+               Décret n°2020-519 du 5 mai 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
-+           2020-06-01:
-+               Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
-+      2020-10-01:     
-+           Décret n°2020-1453 du 27 novembre 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
++   reference:
++     2020-05-01:
++       Décret n°2020-519 du 5 mai 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
++     2020-06-01:
++       Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
++     2020-10-01:     
++       Décret n°2020-1453 du 27 novembre 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
+```
+
+On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
+```diff
+  base:
+    values:
+      1979-07-01:
+        value: 150
+  metadata:
++   reference:
++     1979-07-01:
++      - Loi cadre 79-32 du 16/01/1979
++      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
 ```
 
 </details>
