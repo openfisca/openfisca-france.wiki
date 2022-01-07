@@ -25,11 +25,16 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 <br/><br/>
 <br/><br/>
 
+///  - CETTE PARTIE EST UN DRAF EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
+<br/><br/>
+
 ## Paramètres
+
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 <br/><br/>
+
 ### label
 Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
@@ -52,6 +57,7 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 
 - - - - 
 <br/><br/>
+
 ### values / brackets
 Le champ `values` contient les valeurs des paramètres à partir de leur date **d'application** (cf. plus bas).
 
@@ -129,6 +135,7 @@ brackets:
 - - - -
 
 <br/><br/>
+
 ### last_value_still_valid_on
 Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
 
@@ -157,6 +164,7 @@ metadata:
 
 - - - - 
 <br/><br/>
+
 ### short_label
 La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
 
@@ -234,6 +242,7 @@ On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sa
 
 - - - -
 <br/><br/>
+
 ### official_journal_date
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
@@ -268,11 +277,14 @@ Ce champ n’est **pas obligatoire**.
 
 - - - -
 <br/><br/>
+
 ### description_en
+Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il n'est pas obligatoire.
 
 <br/><br/>
+
 ### notes
-Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il est voué à fusionner avec le champ `documentation` dans le futur.
+Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il contient des informations spécifiques à une date.
 
 - - - - 
 <details>
@@ -282,11 +294,21 @@ Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il est vou�
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+- Exemples :
+```diff
+  values:
+    2021-01-01:
+      value: 200
+  metadata:
+    notes:
+      2021-01-01: Ce montant ne concerne plus les retraités
+```
 
 </details>
 
 - - - -
 <br/><br/>
+
 ### documentation
 Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques.
 
@@ -351,9 +373,13 @@ Ceci permet de souligner deux choses:
 - La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
 - Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
 
+<br/><br/>
+
+/// FIN DE LA PARTIE EN DRAFT ///
 
 <br/><br/>
 <br/><br/>
+
 
 ## Index
 Dans le dossier `parameters`, chaque sous-dossier doit contenir un fichier `index.yaml`, qui explicite le noeud correspondant. La création d'un tel fichier est **obligatoire** lors de l'ajout d'un dossier.
