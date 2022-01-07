@@ -51,6 +51,14 @@ Avant d'ouvrir une Pull Request, assurez-vous d'avoir répondu aux interrogation
 - avez-vous doté cette PR d'un ensemble de cas de test qui en documente le fonctionnement ?
 - cette couverture de test est-elle suffisante pour en assurer la non régression ?
 
+
+<br/><br/>
+
+///  - CETTE PARTIE EST UN DRAFT EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
+<br/><br/>
+
+
+
 # Méthode de contribution relative au chantier d'harmonisation
 
 En 2021, il a été décidé de favoriser le reversement des travaux de l'Institut des Politiques Publiques vers OpenFisca. Cela implique de travailler sur des fichiers communs, notamment les fichiers de **paramètres**. Il a donc été enclanché le projet d'**harmonisation**, qui vise à fusionner les paramètres IPP et les paramètres OF tels qu'ils l'étaient.
@@ -110,6 +118,11 @@ Pour les références, par défaut on transfère **toutes les références** IPP
 
 #### Ajout de paramètres
 Si on est face à des paramètres IPP qui n'existent pas côté OpenFisca, il faudra les créer. Avant tout, on fait une recherche poussée pour vérifier qu'ils n'existent pas ailleurs dans OpenFisca. Une recherche par `value` peut se révéler très efficace.
+
+<br/><br/>
+
+///  - FIN DU DRAFT ///
+<br/><br/>
 
 
 # Commentaires

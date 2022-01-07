@@ -25,7 +25,7 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 <br/><br/>
 <br/><br/>
 
-///  - CETTE PARTIE EST UN DRAF EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
+///  - CETTE PARTIE EST UN DRAFT EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
 <br/><br/>
 
 ## Paramètres
