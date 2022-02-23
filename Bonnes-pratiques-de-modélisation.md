@@ -35,16 +35,16 @@ Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Cha
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 <br/><br/>
 
-### label
-Ce champ **obligatoire** est une description en français du paramètre. Il est limité à 420 caractères et contraint à une unicité dans le système socio-fiscal.
+### description
+Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais contraint à une unicité dans le système socio-fiscal.
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
 - - - -
 
 <details>
 
-- Nom : `label`
-- Type : Langage naturel limité à 420 caractères, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
+- Nom : `description`
+- Type : Langage naturel non limité, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
 - Échelle de déclaration : Racine du paramètre
 - Cas d'usage :
   - Désambiguer un paramètre dont le nom est une abréviation.
