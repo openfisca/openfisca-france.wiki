@@ -136,7 +136,7 @@ brackets:
 
 <br/><br/>
 
-### last_value_still_valid_on
+### last_review
 Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
 
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
@@ -146,8 +146,8 @@ La bonne pratique est de fournir la référence législative correspondante à d
 
 <details>
 
-- Nom : `last_value_still_valid_on`
-- Type : Date
+- Nom : `last_review`
+- Type : String contenant une date
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
@@ -158,7 +158,7 @@ values :
     1978-01-01 :
         value : 0.005
 metadata:
-+  last_value_still_valid_on: 2021-10-17
++  last_review: "2021-10-17"
 ```
 </details>
 
