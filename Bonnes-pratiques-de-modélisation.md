@@ -218,11 +218,14 @@ On demande systématiquement un intitulé et une URL pour chaque référence lé
   metadata:
 +   reference:
 +     2020-05-01:
-+       Décret n°2020-519 du 5 mai 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
++       - title: Décret n°2020-519 du 05/052020
++         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
 +     2020-06-01:
-+       Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
++       - title: Décret n°2020-769 du 24/06/2020, art. 2
++         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
 +     2020-10-01:     
-+       Décret n°2020-1453 du 27 novembre 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
++       - title: Décret n°2020-1453 du 27 novembre 2020
++         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
 ```
 
 On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
