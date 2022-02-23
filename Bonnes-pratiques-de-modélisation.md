@@ -330,12 +330,61 @@ Ce champ contient du texte libre qui contient des informations relatives au para
   - Indiquer les limites ou les choix faits pour la modélisation.
   - Ajouter des information complémentaires.
 - Exemples :
-  - ` À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.`
-  - ` La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.`
-  - `Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.`
+```
+documentation: |
+   À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.
 
+
+documentation: |
+  La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.
+
+
+documentation: |
+  Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.
+```
 </details>
 
+- - - -
+
+<br/><br/>
+
+### Exemple d'un paramètre complet
+
+```
+description: Montant (en % de la BMAF) de l'Allocation d'adoption (AA), une des prestations sociales familiales pour la petite enfance
+values:
+  1995-01-01:
+    value: 0.3
+  1996-08-01:
+    value: 0.4595
+  2007-01-01:
+    value: null
+metadata:
+  ux_name: Montant
+  description_en: "Adoption allowance (AA): General conditions and amounts"
+  ipp_csv_id: aa_montant
+  unit: BMAF
+  reference:
+    1995-01-01:
+      href: https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006777834&cidTexte=JORFTEXT000000734955
+      title: Décret 95-165 du 16/02/1995, art. 3 (crée art R 535-1, R 755-14-3 du CSS)
+    1996-08-01:
+      title: Loi 96-604 du 05/07/1996, art. 51 et 49 (modif art. L535-1 et L535-2 du CSS)
+    2007-01-01:
+      href: https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758905&cidTexte=JORFTEXT000000249276
+      title: Loi 2003-1199 du 18/12/2003, art. 60 II (abroge art. L535-1 et L535-2 du CSS)
+  official_journal_date:
+    1995-01-01: "1995-02-17"
+    1996-08-01: "1996-07-06"
+    2007-01-01: "2003-12-19"
+  notes:
+    1995-01-01:
+    - title: Pas cumulable avec l'ASF. Pour les enfants nés à partir du 01/01/1995; Le décret 95-165 du 16/02/1995 crée l'Allocation à l'Adoption
+    1996-08-01:
+    - title: Loi qui assure la parité des droits sociaux attachés à la naissance et à l'adoption.; Loi qui aligne l'allocation d'adoption sur l'APJE. Mêmes montants et mêmes plafonds (par contre, durée de l'aide, à fixer par décret).
+documentation: |
+  Après 2007, la PAJE remplace en partie l'allocation d'adoption. Mais, transition progressive, jusqu'à fin 2006 (cf. art. 60, VIII de la loi)
+```
 - - - -
 
 <br/><br/>
