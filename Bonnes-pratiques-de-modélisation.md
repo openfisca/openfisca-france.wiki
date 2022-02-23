@@ -370,6 +370,7 @@ values:
     value: null
 metadata:
   ux_name: Montant
+  last_review: "2022-02-22"
   description_en: "Adoption allowance (AA): General conditions and amounts"
   ipp_csv_id: aa_montant
   unit: BMAF
