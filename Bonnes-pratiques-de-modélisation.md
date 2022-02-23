@@ -137,11 +137,12 @@ brackets:
 <br/><br/>
 
 ### last_review
-Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
+Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
 
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
-La bonne pratique est de fournir la référence législative correspondante à date. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références, avec une date postérieure à la dernière date de value. On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
+La bonne pratique est de fournir la référence législative affichant directement la **dernière valeur** à jour: un article ou une circulaire. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
+On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
 - - - -
 
 <details>
@@ -193,14 +194,13 @@ Ce champ n'est **pas obligatoire**.
 ### reference
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 
-On demande systématiquement un intitulé et une URL pour chaque référence législative, par le biais d'un dictionnaire, dont les clefs sont des noms de textes légaux et les valeurs sont des URLs publiquement accessibles ou des chaînes vides
+On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
 - - - -
 
 <details>
 
 - Nom : `reference`
-- Type : Dictionnaire
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
   - Vérifier la validité d'une formule en consultant son origine légale.
@@ -249,7 +249,7 @@ On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sa
 ### official_journal_date
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
-Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. Il est donc inséré dans le noeud `value` pour éviter les répétitions des clefs (et donc le risque d’erreur). S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
+Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
 
 Ce champ n’est **pas obligatoire**.
 - - - -
@@ -290,8 +290,16 @@ Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et
 
 <br/><br/>
 
+- - - -
+<br/><br/>
+
+### ipp_csv_id
+Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. Il n'est pas obligatoire.
+
+<br/><br/>
+
 ### notes
-Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il contient des informations spécifiques à une date.
+Le champ `notes` contient des informations spécifiques à une date.
 
 - - - - 
 <details>
@@ -300,6 +308,7 @@ Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il contient
 - Type : Texte libre
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
+  - Ajouter une information spécifique à une `value` ou une année
   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
 - Exemples :
 ```diff
@@ -317,7 +326,7 @@ Le champ `notes` est directement issu de l'harmonisation avec l'IPP. Il contient
 <br/><br/>
 
 ### documentation
-Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques.
+Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
 
 - - - -
 
