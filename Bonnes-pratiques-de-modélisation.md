@@ -262,19 +262,23 @@ Ce champ n’est **pas obligatoire**.
   -  Pouvoir retrouver la publication dans le journal officiel 
 - Exemples :
 ```diff
- values :
- 2021-01-01 :
-  value : 200
-  reference :
-    - "Article 2 du Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
-    - "Décret n°2020-769 du 24 juin 2020: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
-+  official_journal_date : 2020-12-21
- 2018-10-01 :
-  value : 190
-  reference :
-    - "Article 2 du Décret n°2020-726 du 12 juin 2018: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/"
-    - "Décret n°2020-743 du 10 juin 2018: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514”
-+  official_journal_date : [2018-06-12, 2018-06-10]
+ values:
+  2021-01-01 :
+    value: 200
+  2018-10-01 :
+    value: 190
+  reference:
+    2021-01-01 :
+      - title: Décret n°2020-769 du 24/06/2020, art. 2
+        href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
+    2018-10-01 :
+      - title: Décret n°2020-726 du 12/06/2018, art. 2
+        href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
+      - title: Décret n°2020-743 du 10/06/2018
+        href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
++  official_journal_date : 
+      2021-01-01 : 2020-06-24
+      2018-10-01 : [2018-06-12, 2018-06-10]
 ```
 </details>
 
