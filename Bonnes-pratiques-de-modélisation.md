@@ -165,8 +165,8 @@ metadata:
 - - - - 
 <br/><br/>
 
-### short_label
-La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
+### ux_name
+La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
@@ -175,7 +175,7 @@ Ce champ n'est **pas obligatoire**.
 - - - - 
 <details>
 
-- Nom : `short_label`
+- Nom : `ux_name`
 - Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
 - Échelle de déclaration : Champ `metadata`
 - Cas d'usage :
@@ -354,12 +354,12 @@ Dans le cas 4, cette référence étant un peu plus large que la `value`, il fau
 
 <br/><br/>
 
-#### 2 - Le `short_label` peut porter à confusion
+#### 2 - Le `ux_name` peut porter à confusion
 
-Dans certains cas, le `short_label`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
+Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
 
 Exemple:
-Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `short_label` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
+Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
 - - - -
 *Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit*
 - - - -
@@ -388,7 +388,7 @@ Ce fichier se compose ainsi:
 ```
 label: Cotisations du régime d'assurance maladie
 metadata:
-  short_label: Assurance Maladie
+  ux_name: Assurance Maladie
   description_en: SSCs of the sickness scheme
 
 ```
