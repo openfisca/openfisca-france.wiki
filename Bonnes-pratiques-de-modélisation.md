@@ -277,7 +277,7 @@ Ce champ n’est **pas obligatoire**.
       - title: Décret n°2020-743 du 10/06/2018
         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
 +  official_journal_date : 
-      2021-01-01 : 2020-06-24
+      2021-01-01 : "2020-06-24"
       2018-10-01 : [2018-06-12, 2018-06-10]
 ```
 </details>
