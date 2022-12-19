@@ -39,17 +39,16 @@ Par convention, les `#commentaires` sont interdits, et seront supprimés automat
 ## `description`
 Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais contraint à une unicité dans le système socio-fiscal.
 
-> **Cas d'usage** :
->   - Désambiguer un paramètre dont le nom est une abréviation.
->   - Rechercher et afficher un paramètre dans l'explorateur de législation.
-
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
 
-> - Nom : `description`
-> - Type : Langage naturel non limité, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
-> - Échelle de déclaration : Racine du paramètre
-> - Exemples :
+> - **Nom** : `description`
+> - **Type** : Langage naturel non limité, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
+> - **Échelle de déclaration** : Racine du paramètre
+> - **Cas d'usage** :
+>   - Désambiguer un paramètre dont le nom est une abréviation.
+>   - Rechercher et afficher un paramètre dans l'explorateur de législation.
+> - **Exemples** :
 >   - `"Contribution sociale généralisée (CSG) sur les allocations chômage"`
 >   - `"Contribution exceptionnelle sur les hauts revenus"`
 
@@ -72,10 +71,10 @@ Lorsqu'un dispositif est éteint, les values passent à `null`.
 
 La date associée à un paramètre étant celle appliquée pour les simulations, il s'agit de la date **d'entrée en application du point de vue du calcul du dispositif**. Or, cette date peut être différente de la date de publication du texte (elle peut être mentionnée à la fin du texte officiel qui met en place la réforme, dans un décret d'application, etc.)
 
-> - Nom : `values` ou `brackets`
-> - Type : Float
-> - Échelle de déclaration : Racine du paramètre
-> - Exemple dans le cas d'un paramètre simple:
+> - **Nom** : `values` ou `brackets`
+> - **Type** : Float
+> - **Échelle de déclaration** : Racine du paramètre
+> - **Exemple** dans le cas d'un paramètre simple:
 > ```
 > values:
 >     1995-01-01:
@@ -89,7 +88,7 @@ La date associée à un paramètre étant celle appliquée pour les simulations,
 >     1992-01-01:
 >       value: 70.71
 > ```
-> - Exemple dans le cas d'un barème:
+> - **Exemple** dans le cas d'un barème:
 > ```
 > brackets:
 >   - rate:
@@ -132,7 +131,6 @@ La date associée à un paramètre étant celle appliquée pour les simulations,
 <details>
 <summary>Pour l'IR, il y a une subtilité supplémentaire :</summary>
 
- 
 * d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  
 * D'autre part, la convention actuelle dans Openfisca est en "année revenus", c'est-à-dire que la variable `irpp` pour une année N correspond, non pas à l'IR de la déclaration de revenus faite en année N, mais à l'IR au titre des revenus de l'année N (déclaration en N+1).
 
@@ -144,16 +142,15 @@ Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiq
 ## `last_review` _Optionnel_
 Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
 
-> **Cas d'usage** :
->   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
->   - Indiquer en front la dernière date de validité du code
-
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
-> - Nom : `last_review`
-> - Type : String contenant une date
-> - Échelle de déclaration : Champ `metadata`
-> - Exemple :
+> - **Nom** : `last_review`
+> - **Type** : String contenant une date
+> - **Échelle de déclaration** : Champ `metadata`
+> - **Cas d'usage** :
+>   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
+>   - Indiquer en front la dernière date de validité du code
+> - **Exemple** :
 > ```diff
 > values :
 >     1978-01-01 :
@@ -171,18 +168,17 @@ On mettra l'url à date uniquement dans la merge request s'il est déjà dans le
 ## `ux_name` _Optionnel_
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
-> **Cas d'usage** :
->   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
->   - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
-
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
 Ce champ n'est **pas obligatoire**.
 
-> - Nom : `ux_name`
-> - Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
-> - Échelle de déclaration : Champ `metadata`
-> - Exemples :
+> - **Nom** : `ux_name`
+> - **Type** : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
+> - **Échelle de déclaration** : Champ `metadata`
+> - **Cas d'usage** :
+>   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
+>   - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
+> - **Exemples** :
 >   - `Taux réduit`
 >   - `Fonds national d'aide au logement (FNAL)`
 
@@ -195,7 +191,7 @@ L'application LexImpact de l'Assemblée nationale utilise beaucoup les ux_name, 
 <details>
 <summary>Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion.</summary> 
 
-Exemple:
+**Exemple:**
 Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
 
 `Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit`
@@ -217,18 +213,19 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
 
-> **Cas d'usage** :
->   - Vérifier la validité d'une formule en consultant son origine légale.
->   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
->   - Automatiser la détection d'un changement législatif. 
+
 
 On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
 La référence est **obligatoire**, l'ajout de l'url est **optionnelle** mais vivement conseillée pour aider à la revue du paramètre.
 
-> - Nom : `reference`
-> - Échelle de déclaration : Champ `metadata`
-> - Exemples :
+> - **Nom** : `reference`
+> - **Échelle de déclaration** : Champ `metadata`
+> - **Cas d'usage** :
+>   - Vérifier la validité d'une formule en consultant son origine légale.
+>   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+>   - Automatiser la détection d'un changement législatif. 
+> - **Exemples** :
 > ```diff
 >   base:
 >     values:
@@ -366,14 +363,13 @@ Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renom
 
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
 
-> **Cas d'usage** :
->   -  Pouvoir retrouver la publication dans le journal officiel 
-
 Ce champ est **optionnel**.
 
-> - Nom : `official_journal_date`
-> - Échelle de déclaration : Champ `value`
-> - Exemples :
+> - **Nom** : `official_journal_date`
+> - **Échelle de déclaration** : Champ `value`
+> - **Cas d'usage** :
+>   -  Pouvoir retrouver la publication dans le journal officiel 
+> - **Exemples** :
 > ```diff
 >  values:
 >   2021-01-01 :
@@ -403,16 +399,15 @@ Ce champ est **optionnel** et sera retiré à l'issue du chantier d'harmonisatio
 ## `notes`
 Le champ `notes` contient des informations spécifiques à une date. 
 
-> **Cas d'usage** :
->   - Ajouter une information spécifique à une `value` ou une année
->   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
-
 Ce champ est **optionnel**.
 
-> - Nom: `notes`
-> - Type : Texte libre
-> - Échelle de déclaration : Champ `metadata`
-> - Exemples :
+> - **Nom** : `notes`
+> - **Type** : Texte libre
+> - **Échelle de déclaration** : Champ `metadata`
+> - **Cas d'usage** :
+>   - Ajouter une information spécifique à une `value` ou une année
+>   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+> - **Exemples** :
 > ```diff
 >   values:
 >     2021-01-01:
@@ -427,16 +422,15 @@ Ce champ est **optionnel**.
 ## `documentation` _Optionnel_
 Ce champ de texte libre contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
 
-> **Cas d'usage** :
->   - Indiquer les limites ou les choix faits pour la modélisation.
->   - Ajouter des information complémentaires.
-
 Ce champ est **optionnel** et vise à accueillir tous les #commentaires qui seront bientôt supprimés.
 
-> - Nom: `documentation`
-> - Type : Texte libre
-> - Échelle de déclaration : Racine du paramètre
-> - Exemples :
+> - **Nom** : `documentation`
+> - **Type** : Texte libre
+> - **Échelle de déclaration** : Racine du paramètre
+> - **Cas d'usage** :
+>   - Indiquer les limites ou les choix faits pour la modélisation.
+>   - Ajouter des information complémentaires.
+> - **Exemples** :
 > ```
 > documentation: |
 >    À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.
