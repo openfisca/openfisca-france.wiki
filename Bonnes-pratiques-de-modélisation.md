@@ -38,15 +38,17 @@ Par convention, les `#commentaires` sont interdits, et seront supprimés automat
 
 ## `description`
 Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais contraint à une unicité dans le système socio-fiscal.
+
+> **Cas d'usage** :
+>   - Désambiguer un paramètre dont le nom est une abréviation.
+>   - Rechercher et afficher un paramètre dans l'explorateur de législation.
+
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
 
 > - Nom : `description`
 > - Type : Langage naturel non limité, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
 > - Échelle de déclaration : Racine du paramètre
-> - Cas d'usage :
->   - Désambiguer un paramètre dont le nom est une abréviation.
->   - Rechercher et afficher un paramètre dans l'explorateur de législation.
 > - Exemples :
 >   - `"Contribution sociale généralisée (CSG) sur les allocations chômage"`
 >   - `"Contribution exceptionnelle sur les hauts revenus"`
@@ -126,32 +128,31 @@ La date associée à un paramètre étant celle appliquée pour les simulations,
 >         value: 0.0
 > ```
 
-- - - - 
+### Cas particulier de l'IR 
 <details>
-<summary> Cas particulier de l'IR </summary>
+<summary>Pour l'IR, il y a une subtilité supplémentaire :</summary>
 
-Pour l'IR, il y a une subtilité supplémentaire : 
+ 
 * d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  
 * D'autre part, la convention actuelle dans Openfisca est en "année revenus", c'est-à-dire que la variable `irpp` pour une année N correspond, non pas à l'IR de la déclaration de revenus faite en année N, mais à l'IR au titre des revenus de l'année N (déclaration en N+1).
 
 Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiquement au 01/01/N**. Une alternative serait une convention en "année paiement" (l'`irpp` de l'année N serait l'impôt effectivement payé en N), mais l'impôt sur les revenus N n'est pas forcément payé en N+1. N+1 n'est que la date de déclaration. Pour le paiement, il y a maintenant le prélèvement à la source et avant, il y avait un système d'acomptes et chaque contribuable pouvait choisir entre différentes options.
 </details>
 
-- - - -
-
 <br/><br/>
 
 ## `last_review` _Optionnel_
 Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
+
+> **Cas d'usage** :
+>   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
+>   - Indiquer en front la dernière date de validité du code
 
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
 > - Nom : `last_review`
 > - Type : String contenant une date
 > - Échelle de déclaration : Champ `metadata`
-> - Cas d'usage :
->   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
->   - Indiquer en front la dernière date de validité du code
 > - Exemple :
 > ```diff
 > values :
@@ -161,7 +162,7 @@ Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette 
 > +  last_review: "2021-10-17"
 > ```
 
-**Bonne pratique :** 
+### Bonne pratique 
 Fournir la référence législative affichant directement la **dernière valeur** à jour: un article ou une circulaire. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
 On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
 
@@ -170,6 +171,10 @@ On mettra l'url à date uniquement dans la merge request s'il est déjà dans le
 ## `ux_name` _Optionnel_
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
+> **Cas d'usage** :
+>   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
+>   - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
+
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
 Ce champ n'est **pas obligatoire**.
@@ -177,9 +182,6 @@ Ce champ n'est **pas obligatoire**.
 > - Nom : `ux_name`
 > - Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
 > - Échelle de déclaration : Champ `metadata`
-> - Cas d'usage :
->   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
->   - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
 > - Exemples :
 >   - `Taux réduit`
 >   - `Fonds national d'aide au logement (FNAL)`
@@ -189,10 +191,9 @@ L'application LexImpact de l'Assemblée nationale utilise beaucoup les ux_name, 
 - sur la gauche, le nom (`description`) de la variable : _"Contribution sociale généralisée (CSG) déductible prélevée sur les salaires"_ ;
 - sur la droite, le nom réduit (`ux_name`) de la variable : _"CSG déductible salaires"_.
 
-- - - -
+### Cas particulier de clarification d'un ux_name :
 <details>
-<summary> Cas particulier de clarification d'un ux_name </summary> 
-Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
+<summary>Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion.</summary> 
 
 Exemple:
 Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
@@ -206,7 +207,7 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 **Ceci permet de souligner deux choses :**
 - La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
 - Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
-- - - -
+
 
 </details>
 
@@ -216,16 +217,17 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
 
+> **Cas d'usage** :
+>   - Vérifier la validité d'une formule en consultant son origine légale.
+>   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+>   - Automatiser la détection d'un changement législatif. 
+
 On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
 La référence est **obligatoire**, l'ajout de l'url est **optionnelle** mais vivement conseillée pour aider à la revue du paramètre.
 
 > - Nom : `reference`
 > - Échelle de déclaration : Champ `metadata`
-> - Cas d'usage :
->   - Vérifier la validité d'une formule en consultant son origine légale.
->   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
->   - Automatiser la détection d'un changement législatif. 
 > - Exemples :
 > ```diff
 >   base:
@@ -245,7 +247,7 @@ La référence est **obligatoire**, l'ajout de l'url est **optionnelle** mais vi
 > +       - title: Décret n°2020-1453 du 27 novembre 2020
 > +         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
 > ```
-- - - -
+
 <details>
 <summary> Bonne pratique d'écriture et règles de syntaxe </summary> 
 
@@ -356,7 +358,7 @@ Dans les cas 1, 2 et 3, on peut ajouter cette référence si celle-ci n'est pas 
 Dans le cas 4, cette référence étant un peu plus large que la `value`, il faudra plutôt l'ajouter dans le champ `documentation`.
 
 </details>
-- - - -
+
 <br/><br/>
 
 ## `official_journal_date` _optionnel_
@@ -364,12 +366,13 @@ Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renom
 
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
 
+> **Cas d'usage** :
+>   -  Pouvoir retrouver la publication dans le journal officiel 
+
 Ce champ est **optionnel**.
 
 > - Nom : `official_journal_date`
 > - Échelle de déclaration : Champ `value`
-> - Cas d'usage :
->   -  Pouvoir retrouver la publication dans le journal officiel 
 > - Exemples :
 > ```diff
 >  values:
@@ -400,14 +403,15 @@ Ce champ est **optionnel** et sera retiré à l'issue du chantier d'harmonisatio
 ## `notes`
 Le champ `notes` contient des informations spécifiques à une date. 
 
+> **Cas d'usage** :
+>   - Ajouter une information spécifique à une `value` ou une année
+>   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+
 Ce champ est **optionnel**.
 
 > - Nom: `notes`
 > - Type : Texte libre
 > - Échelle de déclaration : Champ `metadata`
-> - Cas d'usage :
->   - Ajouter une information spécifique à une `value` ou une année
->   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
 > - Exemples :
 > ```diff
 >   values:
@@ -423,24 +427,21 @@ Ce champ est **optionnel**.
 ## `documentation` _Optionnel_
 Ce champ de texte libre contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
 
+> **Cas d'usage** :
+>   - Indiquer les limites ou les choix faits pour la modélisation.
+>   - Ajouter des information complémentaires.
+
 Ce champ est **optionnel** et vise à accueillir tous les #commentaires qui seront bientôt supprimés.
 
 > - Nom: `documentation`
 > - Type : Texte libre
 > - Échelle de déclaration : Racine du paramètre
-> - Cas d'usage :
->   - Indiquer les limites ou les choix faits pour la modélisation.
->   - Ajouter des information complémentaires.
 > - Exemples :
 > ```
 > documentation: |
 >    À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.
-
-
 > documentation: |
 >   La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.
-
-
 > documentation: |
 >   Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.
 > ```
