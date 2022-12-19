@@ -5,19 +5,18 @@ Un point important d'étape date de 2021, où deux RFC, respectivement sur les [
 <br/><br/>
 <br/><br/>
 
-## Variables
+# Variables
 
-### Nommage des variables
+## Nommage des variables
 
-#### Préfixes
+### Préfixes
 
 - Si une variable décrit la réalité, sans interprétation législative, on ne préfixe pas son nom. _Par exemple : distance entre domicile et lieu d'études (`distance_domicile_etudes`), âge (`age`) peuvent être décrites sans avoir besoin de faire référence à un autre concept._
 - Si une variable décrit la réalité dans une certaine interprétation définie par la loi, on ne préfixe pas selon le contexte de réutilisation mais on décrit l'interprétation retenue dans le nom de la variable. Par exemple : distance entre domicile et lieu d'études en kilomètres, distance orthodromique à l'hexagone (`distance_orthodromique` plutôt que `aides_mobilite_distance`).
 
 Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de multiplication des variables qui seront redéfinies pour chaque contexte d'usage, ce qui a un coût mémoire.
 
-
-### Variables intermédiaires
+## Variables intermédiaires
 
 - Par défaut, on minimise le nombre de variables intermédiaires. _Sinon, on a un risque de doublon, un coût mémoire et une perte de découvrabilité. Voir par exemple les variables créées dans [le code M de la DGFIP](https://gitlab.adullact.net/dgfip/ir-calcul/-/blob/master/sources2019m_8_0/tgvI.m?expanded=true&viewer=simple)._
 - Une variable intermédiaire peut être créée si la définition qu'elle modélise est réutilisable, complexe, ou si son implémentation est vraiment trop lourde. L'arbitrage se fait donc en priorité sur la complexité de la formule de calcul.
@@ -28,14 +27,14 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 ///  - CETTE PARTIE EST UN DRAFT EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
 <br/><br/>
 
-## Paramètres
+# Paramètres
 
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 <br/><br/>
 
-### description
+## description
 Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais contraint à une unicité dans le système socio-fiscal.
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
 
@@ -58,7 +57,7 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 - - - - 
 <br/><br/>
 
-### values / brackets
+## values / brackets
 Le champ `values` contient les valeurs des paramètres à partir de leur date **d'application** (cf. plus bas).
 
 Dans le cas d'un **barème**, ce champ se nomme `brackets` et contient deux sous unités: un seuil (`threshold`) et une valeur (qui peut être un taux `rate`, un montant `amount`, ...)
@@ -136,7 +135,7 @@ brackets:
 
 <br/><br/>
 
-### last_review
+## last_review
 Cette metadata concerne la dernière valeur d’un paramètre. Il s’agit donc de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (et ceci peut facilement être vérifié en CI).
 
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
@@ -166,7 +165,7 @@ metadata:
 - - - - 
 <br/><br/>
 
-### ux_name
+## ux_name
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
@@ -191,12 +190,13 @@ Ce champ n'est **pas obligatoire**.
 - - - -
 <br/><br/>
 
-### reference
+## reference
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
+Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
 
 On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
-- - - -
+La référence est **obligatoire**, l'ajout de l'url est optionnelle mais vivement conseillée pour aider à la revue du paramètre.
 
 <details>
 
@@ -205,6 +205,7 @@ On demande systématiquement un intitulé `title` et une URL `href` pour chaque 
 - Cas d'usage :
   - Vérifier la validité d'une formule en consultant son origine légale.
   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+  - Automatiser la détection d'un changement législatif. 
 - Exemples :
 ```diff
   base:
@@ -241,12 +242,99 @@ On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sa
 +      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
 ```
 
+### Bonne pratique d'écriture du titre
+
+Pour le titre `title`, il est utile de suivre les règles suivantes pour harmoniser l'écriture des références :
+- Mettre le nom de l’article avant le nom de la loi ou du Code qui l’englobe.
+- Toujours spécifier le Code si l’article est codifié.
+- Mettre une majuscule à « Code » et une minuscule pour les mots qui suivent.
+
+`Exemple :  Article 197 du Code général des impôts`
+
+* S’il est utile d’ajouter le paragraphe ou le numéro de l’article. Séparer par une virgule : 
+
+`Exemple : Article 197, 1. du Code général des impôts`
+
+* Si vous souhaitez ajouter le numéro de l’alinéa _(pertinent uniquement si l’article est très grand, à éviter dans les autres cas, car ça alourdit beaucoup la référence)_ : 
+```
+Exemple : 
+- Article 197, 1. §5 du Code général des impôts
+- Article 197, 1. §§5 à 10 du Code général des impôts
+```
+
+### Bonne pratique d'écriture de l'URL Légifrance : sans date et sans section 
+
+#### Retirer la date de votre consultation dans l'URL
+Lorsque vous sélectionnez une URL sur Légifrance, celle-ci contient souvent par défaut la date du jour de la consultation. Cette date ne correspond à rien de légal, retirez-là.
+
+> **À éviter :** Une URL avec la date de votre consultation. 
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323/2022-10-31/`
+
+#### Retirer le parcours de recherche et la section
+Il faut retirer tout ce qui est après le numéro de l’article, qui correspond au parcours de recherche dans Legrifrance et qui n’apporte pas d'informations.
+
+> **À choisir**  :
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323`
+
+> **À éviter** : Voici un exemple d’url qui n’a pas été nettoyée : 
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323?init=true&nomCode=E92-7A%3D%3D&page=1&query=&searchField=ALL&tab_selection=code`
+
+### Règles de la syntaxe YAML
+
+Pour que la référence passe les tests et fonctionne, voici quelques éléments de syntaxe à respecter :
+
+#### La date en amont des références DOIT être la date du paramètre
+
+```diff 
++    2003-07-01:
+      value: 29.56
+ metadata:
+   ux_name: Montant minimum journalier
+   unit: currency
+   reference:
++      2003-07-01: 
+       - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
+         title: Article 197 du Code général des impôts
+``` 
+
+**⚠️ Attention, pour l’impôt sur le revenu uniquement**, il y a une subtilité. Le texte affiché comme « Version en vigueur depuis le 01 janvier 2022 » doit avoir la date `2021-01-01` dans OpenFisca car le paramètre, et la Loi, s’applique aux revenus perçus en 2021.
+
+
+#### Ajouter plusieurs références au même paramètre
+Pour mettre plusieurs références pour un même paramètre, il faut créer une liste avec des tirets.
+=> Ce [fichier yaml est un bon exemple de référence](https://github.com/openfisca/openfisca-france/blob/5c3d222a8e1b9e076deef2d4471645d5716aeac3/openfisca_france/parameters/prestations_sociales/prestations_familiales/prestations_generales/af/af_maj/duree_majoration_plus_de_20_ans.yaml), où il peut y avoir plusieurs références pour une seule et même date.
+
+> **À faire :**
+> ```
+> reference:
+>     2003-07-01: 
+>     - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
+>       title: Article 197 du Code général des impôts
+>     - href: https://www.legifrance.gouv.fr/URLdeLaSecondeReference      
+>       title: Décret 2003-573 du 27/06/2003
+> ```
+
+**Ne fonctionne pas :** Il faut veiller à garder la syntaxe ci-dessus, y compris l’indentation, sinon les tests ne passent pas. L'exemple ci-dessous ne fonctionnera pas car l'indentation n'a pas été respectée : 
+> ```
+> reference:
+>     2003-07-01: 
+>        - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
+>         title: Article 197 du Code général des impôts
+>        - href: https://www.legifrance.gouv.fr/URLdeLaSecondeReference         
+>          title: Décret 2003-573 du 27/06/2003
+> ```
+
+
+- - - -
+
+
 </details>
+
 
 - - - -
 <br/><br/>
 
-### official_journal_date
+## official_journal_date
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
@@ -285,7 +373,7 @@ Ce champ n’est **pas obligatoire**.
 - - - -
 <br/><br/>
 
-### description_en
+## description_en
 Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il n'est pas obligatoire.
 
 <br/><br/>
@@ -293,12 +381,12 @@ Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et
 - - - -
 <br/><br/>
 
-### ipp_csv_id
+## ipp_csv_id
 Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. Il n'est pas obligatoire.
 
 <br/><br/>
 
-### notes
+## notes
 Le champ `notes` contient des informations spécifiques à une date.
 
 - - - - 
@@ -325,7 +413,7 @@ Le champ `notes` contient des informations spécifiques à une date.
 - - - -
 <br/><br/>
 
-### documentation
+## documentation
 Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
 
 - - - -
@@ -357,7 +445,7 @@ documentation: |
 
 <br/><br/>
 
-### Exemple d'un paramètre complet
+## Exemple d'un paramètre complet
 
 ```
 description: Montant (en % de la BMAF) de l'Allocation d'adoption (AA), une des prestations sociales familiales pour la petite enfance
@@ -399,12 +487,12 @@ documentation: |
 
 <br/><br/>
 
-### FAQ - Cas particuliers et questions ouvertes
+## FAQ - Cas particuliers et questions ouvertes
 Selon les paramètres, il arrive de rencontrer des cas un peu particuliers. Voici une liste des décisions prises pour chacun de ces cas. À noter qu'elles n'ont pas fait l'objet d'une RFC, et ne sont donc pas le résultat d'un consensus, mais plutôt de *bonnes pratiques observées*.
 
 <br/><br/>
 
-#### 1 - Ajout de références 'récentes'
+### 1 - Ajout de références 'récentes'
 
 Est-ce que je peux ajouter une `reference` qui a une date postérieure à la dernière valeur du paramètre ? 
 
@@ -420,7 +508,7 @@ Dans le cas 4, cette référence étant un peu plus large que la `value`, il fau
 
 <br/><br/>
 
-#### 2 - Le `ux_name` peut porter à confusion
+### 2 - Le `ux_name` peut porter à confusion
 
 Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
 
@@ -447,7 +535,7 @@ Ceci permet de souligner deux choses:
 <br/><br/>
 
 
-## Index
+# Index
 Dans le dossier `parameters`, chaque sous-dossier doit contenir un fichier `index.yaml`, qui explicite le noeud correspondant. La création d'un tel fichier est **obligatoire** lors de l'ajout d'un dossier.
 
 Ce fichier se compose ainsi:
@@ -463,6 +551,6 @@ Chacun de ces champs respecte les mêmes règles que pour les paramètres (cf. c
 
 <br/><br/>
 <br/><br/>
-## Tests 
+# Tests 
 
 - Les tests doivent être faits sur les variables le plus en aval possible. Les différents cas doivent être distingués par des différences d'attributs en amont et non avec des valeurs différentes pour les variables intermédiaires. _Sinon, le risque est de ne pas arriver à tester des situations réelles mais des abstractions partielles._
