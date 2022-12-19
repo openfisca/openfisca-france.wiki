@@ -54,10 +54,10 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 
 <br/><br/>
 
-## `description_en` _Optionnel_
+## `description_en`
 Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `description`.
 
-Ce champs est **optionnel**.
+Ce champ est **optionnel**.
 
 <br/><br/>
 
@@ -139,10 +139,10 @@ Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiq
 
 <br/><br/>
 
-## `last_review` _Optionnel_
+## `last_review`
 Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
 
-Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
+Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
 > - **Nom** : `last_review`
 > - **Type** : String contenant une date
@@ -165,12 +165,12 @@ On mettra l'url à date uniquement dans la merge request s'il est déjà dans le
 
 <br/><br/>
 
-## `ux_name` _Optionnel_
+## `ux_name`
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
-Ce champ n'est **pas obligatoire**.
+Ce champ est **optionnel**.
 
 > - **Nom** : `ux_name`
 > - **Type** : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
@@ -212,8 +212,6 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 ## `reference`
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
-
-
 
 On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
@@ -358,7 +356,7 @@ Dans le cas 4, cette référence étant un peu plus large que la `value`, il fau
 
 <br/><br/>
 
-## `official_journal_date` _optionnel_
+## `official_journal_date`
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
@@ -390,9 +388,10 @@ Ce champ est **optionnel**.
 
 <br/><br/>
 
-## `ipp_csv_id` _optionnel et temporaire_
+## `ipp_csv_id`
 Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. 
-Ce champ est **optionnel** et sera retiré à l'issue du chantier d'harmonisation avec les barèmes de l'IPP.
+
+Ce champ est **optionnel** et **sera retiré** à l'issue du chantier d'harmonisation avec les barèmes de l'IPP.
 
 <br/><br/>
 
@@ -419,7 +418,7 @@ Ce champ est **optionnel**.
 
 <br/><br/>
 
-## `documentation` _Optionnel_
+## `documentation`
 Ce champ de texte libre contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
 
 Ce champ est **optionnel** et vise à accueillir tous les #commentaires qui seront bientôt supprimés.
