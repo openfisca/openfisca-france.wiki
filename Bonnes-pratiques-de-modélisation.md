@@ -382,8 +382,8 @@ Ce champ est **optionnel**.
 >       - title: Décret n°2020-743 du 10/06/2018
 >         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
 > +  official_journal_date : 
->       2021-01-01 : "2020-06-24"
->       2018-10-01 : [2018-06-12, 2018-06-10]
+> +     2021-01-01 : "2020-06-24"
+> +     2018-10-01 : [2018-06-12, 2018-06-10]
 > ```
 
 <br/><br/>
@@ -412,8 +412,8 @@ Ce champ est **optionnel**.
 >     2021-01-01:
 >       value: 200
 >   metadata:
->     notes:
->       2021-01-01: Ce montant ne concerne plus les retraités
+> +    notes:
+> +     2021-01-01: Ce montant ne concerne plus les retraités
 > ```
 
 <br/><br/>
