@@ -2,9 +2,6 @@ Ces lignes directrices documentent les consensus construits au sein de la commun
 
 Un point important d'étape date de 2021, où deux RFC, respectivement sur les [variables](https://github.com/openfisca/openfisca-france/issues/1618#issuecomment-896886072) et les [paramètres](https://github.com/openfisca/openfisca-france/issues/1672) ont été menées pour établir un consensus sur cette mise en forme. Les raisons des choix faits à l'époque sont détaillés dessus.
 
-<br/><br/>
-<br/><br/>
-
 ***
 
 # Variables
@@ -55,6 +52,14 @@ Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans
 >   - `"Contribution exceptionnelle sur les hauts revenus"`
 
 <br/><br/>
+
+## `description_en` _Optionnel_
+Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `description`.
+
+Ce champs est **optionnel**.
+
+<br/><br/>
+
 
 ## `values` / `brackets`
 Le champ `values` contient les valeurs des paramètres à partir de leur date **d'application**.
@@ -123,7 +128,7 @@ La date associée à un paramètre étant celle appliquée pour les simulations,
 
 - - - - 
 <details>
-<summary> ### Cas particulier de l'IR </summary>
+<summary> Cas particulier de l'IR </summary>
 
 Pour l'IR, il y a une subtilité supplémentaire : 
 * d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  
@@ -136,7 +141,7 @@ Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiq
 
 <br/><br/>
 
-## `last_review`
+## `last_review` _Optionnel_
 Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
 
 Elle est **optionnelle** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
@@ -162,85 +167,89 @@ On mettra l'url à date uniquement dans la merge request s'il est déjà dans le
 
 <br/><br/>
 
-## `ux_name`
+## `ux_name` _Optionnel_
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
 
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
 Ce champ n'est **pas obligatoire**.
 
-- - - - 
-<details>
+> - Nom : `ux_name`
+> - Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
+> - Échelle de déclaration : Champ `metadata`
+> - Cas d'usage :
+>   - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
+>   - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
+> - Exemples :
+>   - `Taux réduit`
+>   - `Fonds national d'aide au logement (FNAL)`
 
-- Nom : `ux_name`
-- Type : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
-- Échelle de déclaration : Champ `metadata`
-- Cas d'usage :
-  - Afficher un nom reconnaissable par une personne non experte du modèle OpenFisca dans un espace d'affichage connu d'avance.
-  - Faciliter la construction d'interfaces graphiques en ayant une contrainte connue de taille d'affichage.
-- Exemples :
-  - `Taux réduit`
-  - `Fonds national d'aide au logement (FNAL)`
+
+L'application LexImpact de l'Assemblée nationale utilise beaucoup les ux_name, [cet exemple](https://socio-fiscal.leximpact.an.fr/?law=true&parameters=csg_deductible_salaire) montre :
+- sur la gauche, le nom (`description`) de la variable : _"Contribution sociale généralisée (CSG) déductible prélevée sur les salaires"_ ;
+- sur la droite, le nom réduit (`ux_name`) de la variable : _"CSG déductible salaires"_.
+
+- - - -
+<details>
+<summary> Cas particulier de clarification d'un ux_name </summary> 
+Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
+
+Exemple:
+Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
+
+`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit`
+
+Cependant, on va s'autoriser un peu de redondance par souci de clarification:
+
+`Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / **Allocations** chômage / **CSG** imposable / Taux réduit`
+
+**Ceci permet de souligner deux choses :**
+- La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
+- Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
+- - - -
 
 </details>
 
-- - - -
 <br/><br/>
 
-## reference
+## `reference`
 Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
 Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
 
 On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
 
-La référence est **obligatoire**, l'ajout de l'url est optionnelle mais vivement conseillée pour aider à la revue du paramètre.
+La référence est **obligatoire**, l'ajout de l'url est **optionnelle** mais vivement conseillée pour aider à la revue du paramètre.
 
+> - Nom : `reference`
+> - Échelle de déclaration : Champ `metadata`
+> - Cas d'usage :
+>   - Vérifier la validité d'une formule en consultant son origine légale.
+>   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+>   - Automatiser la détection d'un changement législatif. 
+> - Exemples :
+> ```diff
+>   base:
+>     values:
+>       2020-06-01:
+>         value: 124
+>       2020-10-01:
+>         value: 150
+>   metadata:
+> +   reference:
+> +     2020-06-01:
+> +     - title: Article 197, I.1. du Code général des impôts
+> +       href: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517
+> +     - title: Décret n°2020-769 du 24/06/2020, art. 2
+> +       href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+> +     2020-10-01:     
+> +       - title: Décret n°2020-1453 du 27 novembre 2020
+> +         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
+> ```
+- - - -
 <details>
+<summary> Bonne pratique d'écriture et règles de syntaxe </summary> 
 
-- Nom : `reference`
-- Échelle de déclaration : Champ `metadata`
-- Cas d'usage :
-  - Vérifier la validité d'une formule en consultant son origine légale.
-  - Afficher l'intitulé de la source légale dans l'explorateur de législation.
-  - Automatiser la détection d'un changement législatif. 
-- Exemples :
-```diff
-  base:
-    values:
-      2020-05-01:
-        value: 150
-      2020-06-01:
-        value: null
-      2020-10-01:
-        value: 150
-  metadata:
-+   reference:
-+     2020-05-01:
-+       - title: Décret n°2020-519 du 05/052020
-+         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041849630/
-+     2020-06-01:
-+       - title: Décret n°2020-769 du 24/06/2020, art. 2
-+         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
-+     2020-10-01:     
-+       - title: Décret n°2020-1453 du 27 novembre 2020
-+         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
-```
-
-On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
-```diff
-  base:
-    values:
-      1979-07-01:
-        value: 150
-  metadata:
-+   reference:
-+     1979-07-01:
-+      - Loi cadre 79-32 du 16/01/1979
-+      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
-```
-
-### Bonne pratique d'écriture du titre
-
+### Bonne pratique d'écriture du titre 
 Pour le titre `title`, il est utile de suivre les règles suivantes pour harmoniser l'écriture des références :
 - Mettre le nom de l’article avant le nom de la loi ou du Code qui l’englobe.
 - Toujours spécifier le Code si l’article est codifié.
@@ -296,7 +305,6 @@ Pour que la référence passe les tests et fonctionne, voici quelques éléments
 
 **⚠️ Attention, pour l’impôt sur le revenu uniquement**, il y a une subtilité. Le texte affiché comme « Version en vigueur depuis le 01 janvier 2022 » doit avoir la date `2021-01-01` dans OpenFisca car le paramètre, et la Loi, s’applique aux revenus perçus en 2021.
 
-
 #### Ajouter plusieurs références au même paramètre
 Pour mettre plusieurs références pour un même paramètre, il faut créer une liste avec des tirets.
 => Ce [fichier yaml est un bon exemple de référence](https://github.com/openfisca/openfisca-france/blob/5c3d222a8e1b9e076deef2d4471645d5716aeac3/openfisca_france/parameters/prestations_sociales/prestations_familiales/prestations_generales/af/af_maj/duree_majoration_plus_de_20_ans.yaml), où il peut y avoir plusieurs références pour une seule et même date.
@@ -321,126 +329,125 @@ Pour mettre plusieurs références pour un même paramètre, il faut créer une 
 >          title: Décret 2003-573 du 27/06/2003
 > ```
 
+#### Les références sans url
+On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
+```diff
+  base:
+    values:
+      1979-07-01:
+        value: 150
+  metadata:
++   reference:
++     1979-07-01:
++      - Loi cadre 79-32 du 16/01/1979
++      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
+```
 
-- - - -
+#### Cas particulier : Ajout d'une référence plus récente
 
+Je suis dans une situation où j'ai besoin d'ajouter une référence dont la date est postérieure à la dernière valeur du paramètre :
+1. La référence (article) d'une valeur a changé, mais pas sa valeur.
+2. La seule référence en ma possession est postérieure à la dernière valeur.
+3. Le dispositif a changé (réforme) mais pas cette valeur.
+4. Je trouve une référence récente qui détaille un mécanisme ou une réforme.
+   
+Dans les cas 1, 2 et 3, on peut ajouter cette référence si celle-ci n'est pas redondante avec les références précédentes. (Par redondant, on entend: le même lien LégiFrance mais pas à la même date).
+
+Dans le cas 4, cette référence étant un peu plus large que la `value`, il faudra plutôt l'ajouter dans le champ `documentation`.
 
 </details>
-
-
 - - - -
 <br/><br/>
 
-## official_journal_date
+## `official_journal_date` _optionnel_
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
 Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
 
-Ce champ n’est **pas obligatoire**.
-- - - -
+Ce champ est **optionnel**.
 
-<details>
-
-- Nom : `official_journal_date`
-- Échelle de déclaration : Champ `value`
-- Cas d'usage :
-  -  Pouvoir retrouver la publication dans le journal officiel 
-- Exemples :
-```diff
- values:
-  2021-01-01 :
-    value: 200
-  2018-10-01 :
-    value: 190
-  reference:
-    2021-01-01 :
-      - title: Décret n°2020-769 du 24/06/2020, art. 2
-        href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
-    2018-10-01 :
-      - title: Décret n°2020-726 du 12/06/2018, art. 2
-        href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
-      - title: Décret n°2020-743 du 10/06/2018
-        href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
-+  official_journal_date : 
-      2021-01-01 : "2020-06-24"
-      2018-10-01 : [2018-06-12, 2018-06-10]
-```
-</details>
-
-- - - -
-<br/><br/>
-
-## description_en
-Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il n'est pas obligatoire.
+> - Nom : `official_journal_date`
+> - Échelle de déclaration : Champ `value`
+> - Cas d'usage :
+>   -  Pouvoir retrouver la publication dans le journal officiel 
+> - Exemples :
+> ```diff
+>  values:
+>   2021-01-01 :
+>     value: 200
+>   2018-10-01 :
+>     value: 190
+>   reference:
+>     2021-01-01 :
+>       - title: Décret n°2020-769 du 24/06/2020, art. 2
+>         href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
+>     2018-10-01 :
+>       - title: Décret n°2020-743 du 10/06/2018
+>         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+> +  official_journal_date : 
+>       2021-01-01 : "2020-06-24"
+>       2018-10-01 : [2018-06-12, 2018-06-10]
+> ```
 
 <br/><br/>
 
-- - - -
-<br/><br/>
-
-## ipp_csv_id
-Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. Il n'est pas obligatoire.
+## `ipp_csv_id` _optionnel et temporaire_
+Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. 
+Ce champ est **optionnel** et sera retiré à l'issue du chantier d'harmonisation avec les barèmes de l'IPP.
 
 <br/><br/>
 
-## notes
-Le champ `notes` contient des informations spécifiques à une date.
+## `notes`
+Le champ `notes` contient des informations spécifiques à une date. 
 
-- - - - 
-<details>
+Ce champ est **optionnel**.
 
-- Nom: `notes`
-- Type : Texte libre
-- Échelle de déclaration : Champ `metadata`
-- Cas d'usage :
-  - Ajouter une information spécifique à une `value` ou une année
-  - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
-- Exemples :
-```diff
-  values:
-    2021-01-01:
-      value: 200
-  metadata:
-    notes:
-      2021-01-01: Ce montant ne concerne plus les retraités
-```
-
-</details>
-
-- - - -
-<br/><br/>
-
-## documentation
-Ce champ contient du texte libre qui contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
-
-- - - -
-
-<details>
-
-- Nom: `documentation`
-- Type : Texte libre
-- Échelle de déclaration : Racine du paramètre
-- Cas d'usage :
-  - Indiquer les limites ou les choix faits pour la modélisation.
-  - Ajouter des information complémentaires.
-- Exemples :
-```
-documentation: |
-   À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.
-
-
-documentation: |
-  La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.
-
-
-documentation: |
-  Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.
-```
-</details>
-
-- - - -
+> - Nom: `notes`
+> - Type : Texte libre
+> - Échelle de déclaration : Champ `metadata`
+> - Cas d'usage :
+>   - Ajouter une information spécifique à une `value` ou une année
+>   - Ajouter une note en bas de chaque fichier Excel des barèmes IPP.
+> - Exemples :
+> ```diff
+>   values:
+>     2021-01-01:
+>       value: 200
+>   metadata:
+>     notes:
+>       2021-01-01: Ce montant ne concerne plus les retraités
+> ```
 
 <br/><br/>
+
+## `documentation` _Optionnel_
+Ce champ de texte libre contient des informations relatives au paramètre, notamment des explications générales, l'extension des acronymes, ou encore des références législatives plus larges que des valeurs spécifiques (par exemple *Service-Public* ou *l'Urssaf*).
+
+Ce champ est **optionnel** et vise à accueillir tous les #commentaires qui seront bientôt supprimés.
+
+> - Nom: `documentation`
+> - Type : Texte libre
+> - Échelle de déclaration : Racine du paramètre
+> - Cas d'usage :
+>   - Indiquer les limites ou les choix faits pour la modélisation.
+>   - Ajouter des information complémentaires.
+> - Exemples :
+> ```
+> documentation: |
+>    À partir de 2014, des seuils spécifiques (célibataire, couple) sont employés pour le calcul de la décote.
+
+
+> documentation: |
+>   La taxe d'apprentissage est créée par la Loi de finances du 13 juillet 1925. La loi 77-704 du 05/07/1977créé une cotisation supplémentaire de 0,2% pour financer la formation en alternance; elle doit être versée de manière exceptionnelle en 1977. Elle a été maintenue par la LFR pour 1978. En 1990, la contribution supplémentaire de 0,10% est remplacée par une cotisation pérenne de 0,10% pour la formation en alternance.
+
+
+> documentation: |
+>   Une incertitude subsiste sur le taux applicable en Alsace-Lorraine entre 1973 et 1978 inclus. Taxe d'apprentissage : CGI, art. 224 et s. et art. 140 A et s. de l'annexe I ; pour l'Alsace-Moselle, art. 1599 ter J.
+> ```
+
+<br/><br/>
+
+- - - -
 
 ## Exemple d'un paramètre complet
 
@@ -460,14 +467,14 @@ metadata:
   ipp_csv_id: aa_montant
   unit: BMAF
   reference:
-    1995-01-01:
-      href: https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006777834&cidTexte=JORFTEXT000000734955
-      title: Décret 95-165 du 16/02/1995, art. 3 (crée art R 535-1, R 755-14-3 du CSS)
     1996-08-01:
-      title: Loi 96-604 du 05/07/1996, art. 51 et 49 (modif art. L535-1 et L535-2 du CSS)
-    2007-01-01:
-      href: https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758905&cidTexte=JORFTEXT000000249276
-      title: Loi 2003-1199 du 18/12/2003, art. 60 II (abroge art. L535-1 et L535-2 du CSS)
+    - title: Article 197, I.1. du Code général des impôts
+      href: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517
+    - title: Décret n°2020-769 du 24/06/2020, art. 2
+      href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+    2007-01-01:     
+    - title: Décret n°2020-1453 du 27 novembre 2020
+      href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
   official_journal_date:
     1995-01-01: "1995-02-17"
     1996-08-01: "1996-07-06"
