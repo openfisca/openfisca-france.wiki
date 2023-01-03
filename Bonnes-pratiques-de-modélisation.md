@@ -183,7 +183,7 @@ Ce champ est **optionnel**.
 >   - `Fonds national d'aide au logement (FNAL)`
 
 
-L'application LexImpact de l'Assemblée nationale utilise beaucoup les ux_name, [cet exemple](https://socio-fiscal.leximpact.an.fr/?law=true&parameters=csg_deductible_salaire) montre :
+L'application LexImpact de l'Assemblée nationale utilise beaucoup les `ux_name`, [cet exemple](https://socio-fiscal.leximpact.an.fr/?law=true&parameters=csg_deductible_salaire) montre :
 - sur la gauche, le nom (`description`) de la variable : _"Contribution sociale généralisée (CSG) déductible prélevée sur les salaires"_ ;
 - sur la droite, le nom réduit (`ux_name`) de la variable : _"CSG déductible salaires"_.
 
