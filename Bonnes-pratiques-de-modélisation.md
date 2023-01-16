@@ -388,6 +388,26 @@ Ce champ est **optionnel**.
 
 <br/><br/>
 
+## `unit`
+Cette metadata indique l'unité du paramètre
+
+Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
+
+> - **Nom** : `unit`
+> - **Type** : String
+> - **Échelle de déclaration** : Champ `metadata`
+> - **Cas d'usage** :
+>   - Harmoniser les unités entre paramètres
+>   - Indiquer en front une unité claire et documentée
+> - **Exemple** :
+> ```diff
+> metadata:
+> +  unit: currency
+> ```
+
+<br/><br/>
+
+
 ## `ipp_csv_id`
 Le champ `ipp_csv_id` est directement issu de l'harmonisation avec l'IPP, et sert à la génération de leur site. 
 
