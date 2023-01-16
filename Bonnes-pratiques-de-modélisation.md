@@ -405,6 +405,8 @@ Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cett
 > +  unit: currency
 > ```
 
+La liste des unités se trouve actuellement dans un [fichier `units.yaml` extérieur à openfisca-france](https://git.leximpact.dev/leximpact/leximpact-socio-fiscal-openfisca-json/-/blob/master/units.yaml). S'il se confirme que ce fichier est utile pour plusieurs projets (actuellement [baremes-ipp-views](https://framagit.org/french-tax-and-benefit-tables/baremes-ipp-views/), [baremes-ipp-edit](https://framagit.org/french-tax-and-benefit-tables/baremes-ipp-edit/) et [leximpact-socio-fiscal-ui](https://git.leximpact.dev/leximpact/leximpact-socio-fiscal-ui)), il sera éventuellement intégré au dépôt openfisca-france.
+
 <br/><br/>
 
 
