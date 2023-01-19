@@ -477,6 +477,7 @@ values:
   2007-01-01:
     value: null
 metadata:
+  order:
   ux_name: Montant
   last_review: "2022-02-22"
   description_en: "Adoption allowance (AA): General conditions and amounts"
