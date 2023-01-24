@@ -59,22 +59,14 @@ On demande aussi une expansion des abréviations et les abréviations entre pare
 
 <br/><br/>
 
-## `description_en`
-Le champ `description_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `description`.
-
-Ce champ est **optionnel**.
-
-<br/><br/>
-
-
 ## `values` / `brackets`
-Le champ `values` contient les valeurs des paramètres à partir de leur date **d'application**.
+Le champ `values` contient les valeurs des paramètres à partir de leur date d'application **dans le calcul**. 
+
+En effet, la date associée à un paramètre étant celle appliquée pour les simulations, il s'agit de la date **d'entrée en application du point de vue du CALCUL du dispositif**. Or, cette date peut être différente de la date de publication du texte ou d'application (elle peut être mentionnée à la fin du texte officiel qui met en place la réforme, dans un décret d'application, etc.)
 
 Dans le cas d'un **barème**, ce champ se nomme `brackets` et contient deux sous unités: un seuil (`threshold`) et une valeur (qui peut être un taux `rate`, un montant `amount`, ...)
 
-Lorsqu'un dispositif est éteint, les values passent à `null`.
-
-La date associée à un paramètre étant celle appliquée pour les simulations, il s'agit de la date **d'entrée en application du point de vue du calcul du dispositif**. Or, cette date peut être différente de la date de publication du texte (elle peut être mentionnée à la fin du texte officiel qui met en place la réforme, dans un décret d'application, etc.)
+Lorsqu'un dispositif est éteint, les values passent à `null`, et non pas à `0` qui indique juste la valeur du paramètre (on a vu certains paramètres passer à zéro pendant une année sans que le dispositif ne soit éteint pour autant).
 
 > - **Nom** : `values` ou `brackets`
 > - **Type** : Float
@@ -211,6 +203,12 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 
 
 </details>
+
+<br/><br/>
+## `label_en`
+Le champ `label_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `label`.
+
+Ce champ est **optionnel**.
 
 <br/><br/>
 
