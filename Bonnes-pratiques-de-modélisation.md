@@ -194,14 +194,16 @@ On demande systématiquement un intitulé `title` et un URL `url` pour chaque r�
 <br/><br/>
 ## Champs facultatifs : `metadata`
 
-## `ux_name`
-La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
+## `short_label`
+La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il peut servir dans des interfaces graphiques (sites, tableaux, graphiques, etc.)
+
+Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
 
 Cette métadonnée est aussi introduite dans les `index.yaml` (cf. section ci-dessous).
 
 Ce champ est **optionnel**.
 
-> - **Nom** : `ux_name`
+> - **Nom** : `short_label`
 > - **Type** : langage naturel limité à 70 caractères, sur une seule ligne, sans espace en début ni fin.
 > - **Échelle de déclaration** : Champ `metadata`
 > - **Cas d'usage** :
@@ -212,16 +214,16 @@ Ce champ est **optionnel**.
 >   - `Fonds national d'aide au logement (FNAL)`
 
 
-L'application LexImpact de l'Assemblée nationale utilise beaucoup les `ux_name`, [cet exemple](https://socio-fiscal.leximpact.an.fr/?law=true&parameters=csg_deductible_salaire) montre :
-- sur la gauche, le nom (`description`) de la variable : _"Contribution sociale généralisée (CSG) déductible prélevée sur les salaires"_ ;
-- sur la droite, le nom réduit (`ux_name`) de la variable : _"CSG déductible salaires"_.
+Par exemple, [sur l'application LexImpact](https://socio-fiscal.leximpact.an.fr/?law=true&parameters=csg_deductible_salaire) on observe :
+- sur la gauche, le nom (`label`) de la variable : _"Contribution sociale généralisée (CSG) déductible prélevée sur les salaires"_ ;
+- sur la droite, le nom réduit (`short_label`) de la variable : _"CSG déductible salaires"_.
 
-### Cas particulier de clarification d'un ux_name :
+
 <details>
-<summary>Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion.</summary> 
+<summary>Dans certains cas, le `short_label`, même présenté dans son contexte d'arborescence, peut prêter à confusion.</summary> 
 
 **Exemple:**
-Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
+Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `short_label` (dans les `index.yaml` des noeuds, puis dans le paramètre final) devrait être le chemin suivant:
 
 `Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit`
 
@@ -233,10 +235,10 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 - La CSG est prélevée *sur les allocations chômage* et non pas *pour l'assurance chômage*
 - Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
 
-
 </details>
 
 <br/><br/>
+
 ## `label_en`
 Le champ `label_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `label`.
 
@@ -318,7 +320,7 @@ Pour que la référence passe les tests et fonctionne, voici quelques éléments
 +    2003-07-01:
       value: 29.56
  metadata:
-   ux_name: Montant minimum journalier
+   short_label: Montant minimum journalier
    unit: currency
    reference:
 +      2003-07-01: 
@@ -504,7 +506,7 @@ values:
     value: null
 metadata:
   order:
-  ux_name: Montant
+  short_label: Montant
   last_review: "2022-02-22"
   description_en: "Adoption allowance (AA): General conditions and amounts"
   ipp_csv_id: aa_montant
@@ -555,12 +557,12 @@ Dans le cas 4, cette référence étant un peu plus large que la `value`, il fau
 
 <br/><br/>
 
-### 2 - Le `ux_name` peut porter à confusion
+### 2 - Le `short_label` peut porter à confusion
 
-Dans certains cas, le `ux_name`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
+Dans certains cas, le `short_label`, même présenté dans son contexte d'arborescence, peut prêter à confusion. 
 
 Exemple:
-Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `ux_name` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
+Pour le paramètre `parameters.prelevements_sociaux.contributions_sociales.csg.chomage.imposable.taux_reduit.yaml`, l'arborescence des `short_label` (dans les `index.yaml` des noeuds) devrait être le chemin suivant:
 - - - -
 *Prélèvements sociaux / Contributions de Sécurité sociale du régime général / CSG / Chômage / Imposable / Taux réduit*
 - - - -
@@ -589,7 +591,7 @@ Ce fichier se compose ainsi:
 ```
 label: Cotisations du régime d'assurance maladie
 metadata:
-  ux_name: Assurance Maladie
+  short_label: Assurance Maladie
   description_en: SSCs of the sickness scheme
 
 ```
