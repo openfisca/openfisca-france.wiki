@@ -28,6 +28,8 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 
 # Paramètres
 
+## Champs obligatoires
+
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
 Ainsi, seuls 3 champs sont obligatoires lors de la création d'un paramètre: son `label`, sa `value` et la `reference` associée.
@@ -35,7 +37,7 @@ Ainsi, seuls 3 champs sont obligatoires lors de la création d'un paramètre: so
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 <br/><br/>
 
-## `label`
+### `label`
 Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais est auto-suffisant, c'est à dire que tout le contexte du paramètre ou le dispositif dans lequel il intervient doit être indiqué, ce qui le contraint automatiquement à une unicité dans le système socio-fiscal.
 
 Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`.
@@ -59,7 +61,7 @@ On demande aussi une expansion des abréviations et les abréviations entre pare
 
 <br/><br/>
 
-## `values` / `brackets`
+### `values` / `brackets`
 Le champ `values` contient les valeurs des paramètres à partir de leur date d'application **dans le calcul**. 
 
 En effet, la date associée à un paramètre étant celle appliquée pour les simulations, il s'agit de la date **d'entrée en application du point de vue du CALCUL du dispositif**. Or, cette date peut être différente de la date de publication du texte ou d'application (elle peut être mentionnée à la fin du texte officiel qui met en place la réforme, dans un décret d'application, etc.)
@@ -67,6 +69,15 @@ En effet, la date associée à un paramètre étant celle appliquée pour les si
 Dans le cas d'un **barème**, ce champ se nomme `brackets` et contient deux sous unités: un seuil (`threshold`) et une valeur (qui peut être un taux `rate`, un montant `amount`, ...)
 
 Lorsqu'un dispositif est éteint, les values passent à `null`, et non pas à `0` qui indique juste la valeur du paramètre (on a vu certains paramètres passer à zéro pendant une année sans que le dispositif ne soit éteint pour autant).
+
+<details>
+<summary>Pour l'Impôt sur le Revenu, il y a une subtilité supplémentaire :</summary>
+
+* d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  
+* D'autre part, la convention actuelle dans Openfisca est en "année revenus", c'est-à-dire que la variable `irpp` pour une année N correspond, non pas à l'IR de la déclaration de revenus faite en année N, mais à l'IR au titre des revenus de l'année N (déclaration en N+1).
+
+Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiquement au 01/01/N**. Une alternative serait une convention en "année paiement" (l'`irpp` de l'année N serait l'impôt effectivement payé en N), mais l'impôt sur les revenus N n'est pas forcément payé en N+1. N+1 n'est que la date de déclaration. Pour le paiement, il y a maintenant le prélèvement à la source et avant, il y avait un système d'acomptes et chaque contribuable pouvait choisir entre différentes options.
+</details>
 
 > - **Nom** : `values` ou `brackets`
 > - **Type** : Float
@@ -124,43 +135,64 @@ Lorsqu'un dispositif est éteint, les values passent à `null`, et non pas à `0
 >         value: 0.0
 > ```
 
-### Cas particulier de l'IR 
-<details>
-<summary>Pour l'IR, il y a une subtilité supplémentaire :</summary>
-
-* d'une part, l'IR est un dispositif annuel, donc sa date d'application pour le calcul de l'impôt ne peut être qu'un 1er janvier.  
-* D'autre part, la convention actuelle dans Openfisca est en "année revenus", c'est-à-dire que la variable `irpp` pour une année N correspond, non pas à l'IR de la déclaration de revenus faite en année N, mais à l'IR au titre des revenus de l'année N (déclaration en N+1).
-
-Donc, **les paramètres de l'IR N+1 sur les revenus N sont à mettre systématiquement au 01/01/N**. Une alternative serait une convention en "année paiement" (l'`irpp` de l'année N serait l'impôt effectivement payé en N), mais l'impôt sur les revenus N n'est pas forcément payé en N+1. N+1 n'est que la date de déclaration. Pour le paiement, il y a maintenant le prélèvement à la source et avant, il y avait un système d'acomptes et chaque contribuable pouvait choisir entre différentes options.
-</details>
-
 <br/><br/>
 
-## `last_review`
-Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
+### `reference`
+Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre et ainsi permettre la revue des modifications implémentées.
+La règle est de fournir une référence où l'on peut identifier la valeur concernée **EN UN CLIC**.
 
-Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
+Ainsi, cette référence peut être un lien direct vers l'article en vigueur à date ou le lien vers le décret qui modifie la valeur (à condition que la valeur soit écrite directement sur le lien, pour cela on utilisera la *version initiale* du décret), ou, idéalement, les deux.
+Il est impératif que la référence soit **officielle** (lien LégiFrance vers un article ou un décret, circulaire officielle, etc.) et il est préférable de sélectionner un article de loi codifié.
 
-> - **Nom** : `last_review`
-> - **Type** : String contenant une date
-> - **Échelle de déclaration** : Champ `metadata`
+On demande systématiquement un intitulé `title` et un URL `url` pour chaque référence législative. Exceptionnellement, on tolère un `title` seul dans les cas où l'url n'existe pas (paramètres très anciens).
+
+> - **Nom** : `reference`
+> - **Échelle de déclaration** : Champ `value`
 > - **Cas d'usage** :
->   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
->   - Indiquer en front la dernière date de validité du code
-> - **Exemple** :
+>   - Vérifier la validité d'une formule en consultant son origine légale.
+>   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
+>   - Automatiser la détection d'un changement législatif. 
+> - **Exemples** :
 > ```diff
-> values :
->     1978-01-01 :
->         value : 0.005
+> values:
+>   2021-01-01:
+>     value: 1592
+>     reference:
+> +     - title: Article 197, I.1. du Code général des impôts
+> +       url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517/2022-01-01/
+> +     - title: LOI n° 2021-1900 du 30/12/2021 de finances pour 2022, art. 2, I, b)
+> +       url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000044637653
+>   2022-01-01:
+>     value: 1678
+>     reference:
+> +     - title: Article 197, I.1. du Code général des impôts
+> +       url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517/2023-01-01/
+> +     - title: LOI n° 2022-1726 du 30/12/2022 de finances pour 2023, art. 2, I, b)
+> +       url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000046845640
+>```
+ 
+> ```diff
+> values:
+>   2020-06-01:
+>     value: 200
+>     reference:
+> +       title: Décret n°2020-769 du 24/06/2020, art. 2
+> +       url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526
+>```
+
+>``` diff
+> values:
+>   2020-10-01:
+>     value: 150
+> +   reference:
+> +     title: Décret n°2020-1453 du 27/11/2020, art. 2
+> +     url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
 > metadata:
-> +  last_review: "2021-10-17"
+>
 > ```
 
-### Bonne pratique 
-Fournir la référence législative affichant directement la **dernière valeur** à jour: un article ou une circulaire. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
-On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
-
 <br/><br/>
+## Champs facultatifs : `metadata`
 
 ## `ux_name`
 La métadonnée `ux_name` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `ux_name`.
@@ -209,42 +241,33 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 Le champ `label_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `label`.
 
 Ce champ est **optionnel**.
-
 <br/><br/>
 
-## `reference`
-Une référence législative est **exigée** à chaque ajout ou modification d'une valeur, afin d'identifier la loi d'où provient le paramètre. Cette référence peut être le lien vers le décret qui modifie la valeur, ou un lien direct vers l'article en vigueur ou, idéalement, les deux.
-Il est impératif que la référence soit **officielle** et il est préférable de sélectionner un article de loi codifié.
+## `last_review`
+Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
 
-On demande systématiquement un intitulé `title` et une URL `href` pour chaque référence législative.
+Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
-La référence est **obligatoire**, l'ajout de l'url est **optionnelle** mais vivement conseillée pour aider à la revue du paramètre.
-
-> - **Nom** : `reference`
+> - **Nom** : `last_review`
+> - **Type** : String contenant une date
 > - **Échelle de déclaration** : Champ `metadata`
 > - **Cas d'usage** :
->   - Vérifier la validité d'une formule en consultant son origine légale.
->   - Afficher l'intitulé de la source légale dans l'explorateur de législation.
->   - Automatiser la détection d'un changement législatif. 
-> - **Exemples** :
+>   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
+>   - Indiquer en front la dernière date de validité du code
+> - **Exemple** :
 > ```diff
->   base:
->     values:
->       2020-06-01:
->         value: 124
->       2020-10-01:
->         value: 150
->   metadata:
-> +   reference:
-> +     2020-06-01:
-> +     - title: Article 197, I.1. du Code général des impôts
-> +       href: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517
-> +     - title: Décret n°2020-769 du 24/06/2020, art. 2
-> +       href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
-> +     2020-10-01:     
-> +       - title: Décret n°2020-1453 du 27 novembre 2020
-> +         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
+> values :
+>     1978-01-01 :
+>         value : 0.005
+> metadata:
+> +  last_review: "2021-10-17"
 > ```
+
+### Bonne pratique 
+Fournir la référence législative affichant directement la **dernière valeur** à jour: un article ou une circulaire. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
+On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
+
+<br/><br/>
 
 <details>
 <summary> Bonne pratique d'écriture et règles de syntaxe </summary> 
