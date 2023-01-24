@@ -26,31 +26,36 @@ Sinon, on a un risque de faible découvrabilité par les réutilisateurs, et de 
 
 ***
 
-///  - CETTE PARTIE EST UN DRAFT EN ATTENTE DE LA CLOTURE DE LA [RFC 1672](https://github.com/openfisca/openfisca-france/issues/1672) ///
-<br/><br/>
-
 # Paramètres
 
 Les paramètres OpenFisca représentent la loi le plus fidèlement possible. Chaque évolution de valeur doit être justifiée par une référence législative.
 
+Ainsi, seuls 3 champs sont obligatoires lors de la création d'un paramètre: son `label`, sa `value` et la `reference` associée.
+
 Par convention, les `#commentaires` sont interdits, et seront supprimés automatiquement à la validation. Il est recommandé de mettre ses annotations directement dans le champ `documentation`.
 <br/><br/>
 
-## `description`
-Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais contraint à une unicité dans le système socio-fiscal.
+## `label`
+Ce champ **obligatoire** est une description en français du paramètre. Il n'est pas limité mais est auto-suffisant, c'est à dire que tout le contexte du paramètre ou le dispositif dans lequel il intervient doit être indiqué, ce qui le contraint automatiquement à une unicité dans le système socio-fiscal.
 
-Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`, avec une expansion des abréviations et les abréviations entre parenthèses.
+Par convention, il doit contenir le nom de l'ensemble des nœuds traversés dans l'arborescence depuis le dossier `parameters`.
+Il est toléré de raccourcir un peu le `label` s'il est vraiment trop long et que certaines choses sont explicites (par exemple, si l'on parle des "prestations pour la petite enfance", on ne sera pas obligé de répéter "prestations pour la petite enfance parmi les prestations familiales des prestations sociales"). 
+
+Si la périodicité n'est pas triviale, alors il faut la préciser.
+
+On demande aussi une expansion des abréviations et les abréviations entre parenthèses.
 
 
-> - **Nom** : `description`
+> - **Nom** : `label`
 > - **Type** : Langage naturel non limité, sur une seule ligne, sans espace en début ni fin, unique dans le système socio-fiscal.
 > - **Échelle de déclaration** : Racine du paramètre
 > - **Cas d'usage** :
 >   - Désambiguer un paramètre dont le nom est une abréviation.
 >   - Rechercher et afficher un paramètre dans l'explorateur de législation.
 > - **Exemples** :
->   - `"Contribution sociale généralisée (CSG) sur les allocations chômage"`
->   - `"Contribution exceptionnelle sur les hauts revenus"`
+>   - `Taux réduit de la Contribution sociale généralisée (CSG) imposable sur les allocations chômage`
+>   - `Montant minimum journalier de l'allocation retour emploi (ARE) hors Mayotte`
+>   - `Contribution exceptionnelle sur les hauts revenus`
 
 <br/><br/>
 
