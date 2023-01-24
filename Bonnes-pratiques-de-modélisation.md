@@ -146,6 +146,110 @@ Il est impératif que la référence soit **officielle** (lien LégiFrance vers 
 
 On demande systématiquement un intitulé `title` et un URL `url` pour chaque référence législative. Exceptionnellement, on tolère un `title` seul dans les cas où l'url n'existe pas (paramètres très anciens).
 
+
+<details>
+<summary> Bonne pratique d'écriture et règles de syntaxe </summary> 
+
+#### Bonne pratique d'écriture du titre 
+Pour le titre `title`, il est utile de suivre les règles suivantes pour harmoniser l'écriture des références :
+- Mettre le nom de l’article avant le nom de la loi ou du Code qui l’englobe.
+- Toujours spécifier le Code si l’article est codifié.
+- Mettre une majuscule à « Code » et une minuscule pour les mots qui suivent.
+
+`Exemple :  Article 197 du Code général des impôts`
+
+* S’il est utile d’ajouter le paragraphe ou le numéro de l’article. Séparer par une virgule : 
+
+`Exemple : Article 197, 1. du Code général des impôts`
+
+* Si vous souhaitez ajouter le numéro de l’alinéa _(pertinent uniquement si l’article est très grand, à éviter dans les autres cas, car ça alourdit beaucoup la référence)_ : 
+```
+Exemple : 
+- Article 197, 1. §5 du Code général des impôts
+- Article 197, 1. §§5 à 10 du Code général des impôts
+```
+
+#### Bonne pratique d'écriture de l'URL Légifrance : sans date et sans section 
+
+##### Retirer la date de votre consultation dans l'URL
+Lorsque vous sélectionnez une URL sur Légifrance, celle-ci contient souvent par défaut la date du jour de la consultation. Cette date ne correspond à rien de légal, retirez-là.
+
+> **À éviter :** Une URL avec la date de votre consultation. 
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323/2022-10-31/`
+
+#### Retirer le parcours de recherche et la section
+Il faut retirer tout ce qui est après le numéro de l’article, qui correspond au parcours de recherche dans Legrifrance et qui n’apporte pas d'informations.
+
+> **À choisir**  :
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323`
+
+> **À éviter** : Voici un exemple d’url qui n’a pas été nettoyée : 
+> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323?init=true&nomCode=E92-7A%3D%3D&page=1&query=&searchField=ALL&tab_selection=code`
+
+
+### Règles de la syntaxe YAML
+
+Pour que la référence passe les tests et fonctionne, voici quelques éléments de syntaxe à respecter :
+
+#### Ajouter plusieurs références au même paramètre
+Pour mettre plusieurs références pour un même paramètre, il faut créer une liste avec des tirets.
+=> Ce [fichier yaml est un bon exemple de référence](https://github.com/openfisca/openfisca-france/blob/5c3d222a8e1b9e076deef2d4471645d5716aeac3/openfisca_france/parameters/prestations_sociales/prestations_familiales/prestations_generales/af/af_maj/duree_majoration_plus_de_20_ans.yaml), où il peut y avoir plusieurs références pour une seule et même date.
+
+> **À faire :**
+> ```
+> values:
+>   2003-07-01:
+>     value: 1000
+>     reference:
+>       - title: Article 197 du Code général des impôts
+>         url: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
+>       - title: Décret 2003-573 du 27/06/2003
+>         url: https://www.legifrance.gouv.fr/URLdeLaSecondeReference      
+>       
+> ```
+
+**Ne fonctionne pas :** Il faut veiller à garder la syntaxe ci-dessus, y compris l’indentation, sinon les tests ne passent pas. L'exemple ci-dessous ne fonctionnera pas car l'indentation n'a pas été respectée pour les 2 références ci-dessous : 
+> ```
+> values:
+>   2003-07-01: 
+>     value: 1000
+>     reference:
+>     - url: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
+>     title: Article 197 du Code général des impôts
+>       - url: https://www.legifrance.gouv.fr/URLdeLaSecondeReference         
+>       title: Décret 2003-573 du 27/06/2003
+> ```
+
+#### Les références sans url
+On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
+```diff
+  base:
+    values:
+      1979-07-01:
+        value: 150
+  metadata:
++   reference:
++     1979-07-01:
++      - Loi cadre 79-32 du 16/01/1979
++      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
+```
+
+#### Cas particulier : Ajout d'une référence plus récente
+
+Je suis dans une situation où j'ai besoin d'ajouter une référence dont la date est postérieure à la dernière valeur du paramètre :
+1. La référence (article) d'une valeur a changé, mais pas sa valeur.
+2. La seule référence en ma possession est postérieure à la dernière valeur.
+3. Le dispositif a changé (réforme) mais pas cette valeur.
+4. Je trouve une référence récente qui détaille un mécanisme ou une réforme.
+   
+Dans les cas 1, 2 et 3, on peut ajouter cette référence (à la date de la `value`) si celle-ci n'est pas redondante avec les références précédentes. (Par redondant, on entend: le même lien LégiFrance mais pas à la même date).
+
+Dans le cas 4, cette référence étant un peu plus large que la `value`, il faudra plutôt l'ajouter dans le champ `documentation`.
+
+On notera qu'il a été décidé de ne pas ajouter de `values` dans le futur (même si on a déjà des décrets publiés, car la loi peut changer d'ici-là et le risque serait de ne pas s'en aperçevoir).
+
+</details>
+
 > - **Nom** : `reference`
 > - **Échelle de déclaration** : Champ `value`
 > - **Cas d'usage** :
@@ -193,8 +297,9 @@ On demande systématiquement un intitulé `title` et un URL `url` pour chaque r�
 
 <br/><br/>
 ## Champs facultatifs : `metadata`
+<br/><br/>
 
-## `short_label`
+### `short_label`
 La métadonnée `short_label` répond au besoin d'un nom non-ambigu avec un nombre connu (limité) de caractères. Ce nom court autorise les abréviations les plus connues. Il peut servir dans des interfaces graphiques (sites, tableaux, graphiques, etc.)
 
 Il s'inscrit toujours dans un contexte de présentation reprenant l'arborescence du yaml, permettant ainsi de différencier deux paramètres ayant le même `short_label`.
@@ -230,151 +335,42 @@ Cependant, on va s'autoriser un peu de redondance par souci de clarification:
 - Il s'agit de la part *imposable de CSG* et non pas d'une CSG prélevée *sur la part imposable des allocations chômage*
 
 </details>
-
 <br/><br/>
 
-## `label_en`
-Le champ `label_en` est directement issu de l'harmonisation avec l'IPP, et est affiché sur la version anglaise de leur site. Il s'agit de la traduction en anglais du champ `label`.
+### `label_en`
+Le champ `label_en` est est affiché sur la version anglaise du site des Barèmes Ipp. Il s'agit de la traduction en anglais du champ `label`.
 
 Ce champ est **optionnel**.
+
 <br/><br/>
 
-## `last_review`
-Cette metadata concerne la dernière valeur d’un paramètre et permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
+### `last_value_still_valid_on`
+Ce champ permet d'enregistrer une information: le fait que quelqu'un ai vérifié à la date XX que la **dernière valeur** (`value`) du paramètre était toujours la valeur en vigueur pour ce paramètre à la date XX.
+
+Par définition, il ne permet de ne vérifier qu’une seule valeur de la série : la dernière en vigueur. Ainsi, la date de ce champ est forcément postérieure ou égale à la dernière valeur du paramètre (_et ceci peut facilement être vérifié en CI_).
+
+En pratique, il est impératif de fournir la référence législative à date affichant directement la **dernière valeur** à jour. Si cet url est une information nouvelle (par exemple, changement d'emplacement de l'article dans le code), le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
+On mettra l'url à date uniquement dans la merge request dans le cas où il est déjà dans les références, afin d'éviter les redondances.
 
 Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cette information dans la base de paramètres.
 
-> - **Nom** : `last_review`
+> - **Nom** : `last_value_still_valid_on`
 > - **Type** : String contenant une date
 > - **Échelle de déclaration** : Champ `metadata`
 > - **Cas d'usage** :
->   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changée depuis X années.
+>   - Indiquer qu’un paramètre est à jour, même si sa valeur n’a pas changé depuis X années.
 >   - Indiquer en front la dernière date de validité du code
 > - **Exemple** :
 > ```diff
 > values :
->     1978-01-01 :
->         value : 0.005
+>   2020-04-01:
+>     value: 200
+>     reference:
+>       title: Décret n° 2020-769 du 24/06/2020, art. 2
+>       url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042032514
 > metadata:
-> +  last_review: "2021-10-17"
+> +  last_value_still_valid_on: "2023-01-24"
 > ```
-
-### Bonne pratique 
-Fournir la référence législative affichant directement la **dernière valeur** à jour: un article ou une circulaire. Si l’url est une information nouvelle, le contributeur peut décider de l’ajouter dans les références au niveau de la dernière date de value.
-On mettra l'url à date uniquement dans la merge request s'il est déjà dans les références, afin d'éviter les redondances.
-
-<br/><br/>
-
-<details>
-<summary> Bonne pratique d'écriture et règles de syntaxe </summary> 
-
-### Bonne pratique d'écriture du titre 
-Pour le titre `title`, il est utile de suivre les règles suivantes pour harmoniser l'écriture des références :
-- Mettre le nom de l’article avant le nom de la loi ou du Code qui l’englobe.
-- Toujours spécifier le Code si l’article est codifié.
-- Mettre une majuscule à « Code » et une minuscule pour les mots qui suivent.
-
-`Exemple :  Article 197 du Code général des impôts`
-
-* S’il est utile d’ajouter le paragraphe ou le numéro de l’article. Séparer par une virgule : 
-
-`Exemple : Article 197, 1. du Code général des impôts`
-
-* Si vous souhaitez ajouter le numéro de l’alinéa _(pertinent uniquement si l’article est très grand, à éviter dans les autres cas, car ça alourdit beaucoup la référence)_ : 
-```
-Exemple : 
-- Article 197, 1. §5 du Code général des impôts
-- Article 197, 1. §§5 à 10 du Code général des impôts
-```
-
-### Bonne pratique d'écriture de l'URL Légifrance : sans date et sans section 
-
-#### Retirer la date de votre consultation dans l'URL
-Lorsque vous sélectionnez une URL sur Légifrance, celle-ci contient souvent par défaut la date du jour de la consultation. Cette date ne correspond à rien de légal, retirez-là.
-
-> **À éviter :** Une URL avec la date de votre consultation. 
-> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323/2022-10-31/`
-
-#### Retirer le parcours de recherche et la section
-Il faut retirer tout ce qui est après le numéro de l’article, qui correspond au parcours de recherche dans Legrifrance et qui n’apporte pas d'informations.
-
-> **À choisir**  :
-> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323`
-
-> **À éviter** : Voici un exemple d’url qui n’a pas été nettoyée : 
-> `https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044978323?init=true&nomCode=E92-7A%3D%3D&page=1&query=&searchField=ALL&tab_selection=code`
-
-### Règles de la syntaxe YAML
-
-Pour que la référence passe les tests et fonctionne, voici quelques éléments de syntaxe à respecter :
-
-#### La date en amont des références DOIT être la date du paramètre
-
-```diff 
-+    2003-07-01:
-      value: 29.56
- metadata:
-   short_label: Montant minimum journalier
-   unit: currency
-   reference:
-+      2003-07-01: 
-       - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
-         title: Article 197 du Code général des impôts
-``` 
-
-**⚠️ Attention, pour l’impôt sur le revenu uniquement**, il y a une subtilité. Le texte affiché comme « Version en vigueur depuis le 01 janvier 2022 » doit avoir la date `2021-01-01` dans OpenFisca car le paramètre, et la Loi, s’applique aux revenus perçus en 2021.
-
-#### Ajouter plusieurs références au même paramètre
-Pour mettre plusieurs références pour un même paramètre, il faut créer une liste avec des tirets.
-=> Ce [fichier yaml est un bon exemple de référence](https://github.com/openfisca/openfisca-france/blob/5c3d222a8e1b9e076deef2d4471645d5716aeac3/openfisca_france/parameters/prestations_sociales/prestations_familiales/prestations_generales/af/af_maj/duree_majoration_plus_de_20_ans.yaml), où il peut y avoir plusieurs références pour une seule et même date.
-
-> **À faire :**
-> ```
-> reference:
->     2003-07-01: 
->     - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
->       title: Article 197 du Code général des impôts
->     - href: https://www.legifrance.gouv.fr/URLdeLaSecondeReference      
->       title: Décret 2003-573 du 27/06/2003
-> ```
-
-**Ne fonctionne pas :** Il faut veiller à garder la syntaxe ci-dessus, y compris l’indentation, sinon les tests ne passent pas. L'exemple ci-dessous ne fonctionnera pas car l'indentation n'a pas été respectée : 
-> ```
-> reference:
->     2003-07-01: 
->        - href: https://www.legifrance.gouv.fr/URLdeLaPremiereReference 
->         title: Article 197 du Code général des impôts
->        - href: https://www.legifrance.gouv.fr/URLdeLaSecondeReference         
->          title: Décret 2003-573 du 27/06/2003
-> ```
-
-#### Les références sans url
-On notera, qu'à l'heure actuelle, il existe aussi de nombreuses références sans url. Elles prennent alors la forme suivante:
-```diff
-  base:
-    values:
-      1979-07-01:
-        value: 150
-  metadata:
-+   reference:
-+     1979-07-01:
-+      - Loi cadre 79-32 du 16/01/1979
-+      - Arrêté du 02/05/1979 portant agrément de la convention du 27/03/1979
-```
-
-#### Cas particulier : Ajout d'une référence plus récente
-
-Je suis dans une situation où j'ai besoin d'ajouter une référence dont la date est postérieure à la dernière valeur du paramètre :
-1. La référence (article) d'une valeur a changé, mais pas sa valeur.
-2. La seule référence en ma possession est postérieure à la dernière valeur.
-3. Le dispositif a changé (réforme) mais pas cette valeur.
-4. Je trouve une référence récente qui détaille un mécanisme ou une réforme.
-   
-Dans les cas 1, 2 et 3, on peut ajouter cette référence si celle-ci n'est pas redondante avec les références précédentes. (Par redondant, on entend: le même lien LégiFrance mais pas à la même date).
-
-Dans le cas 4, cette référence étant un peu plus large que la `value`, il faudra plutôt l'ajouter dans le champ `documentation`.
-
-</details>
 
 <br/><br/>
 
@@ -399,10 +395,10 @@ Ce champ est **optionnel**.
 >   reference:
 >     2021-01-01 :
 >       - title: Décret n°2020-769 du 24/06/2020, art. 2
->         href: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
+>         url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
 >     2018-10-01 :
 >       - title: Décret n°2020-743 du 10/06/2018
->         href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+>         url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
 > +  official_journal_date : 
 > +     2021-01-01 : "2020-06-24"
 > +     2018-10-01 : [2018-06-12, 2018-06-10]
@@ -501,19 +497,19 @@ values:
 metadata:
   order:
   short_label: Montant
-  last_review: "2022-02-22"
+  last_value_still_valid_on: "2022-02-22"
   description_en: "Adoption allowance (AA): General conditions and amounts"
   ipp_csv_id: aa_montant
   unit: BMAF
   reference:
     1996-08-01:
     - title: Article 197, I.1. du Code général des impôts
-      href: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517
+      url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042907517
     - title: Décret n°2020-769 du 24/06/2020, art. 2
-      href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+      url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
     2007-01-01:     
     - title: Décret n°2020-1453 du 27 novembre 2020
-      href: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
+      url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042574431
   official_journal_date:
     1995-01-01: "1995-02-17"
     1996-08-01: "1996-07-06"
