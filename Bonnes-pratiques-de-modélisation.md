@@ -377,28 +377,28 @@ Ce champ est **optionnel** et permet ainsi la capitalisation progressive de cett
 ## `official_journal_date`
 Anciennement 'date_parution_journal_officiel' côté IPP, ce champ a été renommé en anglais lors de l'intégration à OpenFisca.
 
-Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par dates, on fait un tableau `[2019-01-01, 2019-01-04]`.
+Il se compose des dates de publication dans le Journal Officiel, pour chaque `value`. S’il y a plusieurs publications par date, on fait un tableau `[2019-01-01, 2019-01-04]`.
 
 Ce champ est **optionnel**.
 
 > - **Nom** : `official_journal_date`
-> - **Échelle de déclaration** : Champ `value`
+> - **Échelle de déclaration** : Champ `metadata`
 > - **Cas d'usage** :
->   -  Pouvoir retrouver la publication dans le journal officiel 
+>   -  Pouvoir retrouver la publication dans le journal officiel
 > - **Exemples** :
 > ```diff
->  values:
+> values:
 >   2021-01-01 :
 >     value: 200
+>     reference:
+>       title: Décret n°2020-769 du 24/06/2020, art. 2
+>       url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
 >   2018-10-01 :
 >     value: 190
->   reference:
->     2021-01-01 :
->       - title: Décret n°2020-769 du 24/06/2020, art. 2
->         url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000042032526/
->     2018-10-01 :
->       - title: Décret n°2020-743 du 10/06/2018
->         url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+>     reference:
+>       title: Décret n°2020-743 du 10/06/2018
+>       url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042032514
+> metadata:
 > +  official_journal_date : 
 > +     2021-01-01 : "2020-06-24"
 > +     2018-10-01 : [2018-06-12, 2018-06-10]
